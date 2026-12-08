@@ -85,6 +85,9 @@ h3{font-size:16px;margin:16px 0 6px;color:var(--accent)}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
 .chip.w{background:var(--warm-soft);color:var(--warm)}
 .qtext{font-size:18px;font-weight:700;margin:10px 0 14px;line-height:1.5}
+.qtext .zh2{display:block;font-size:16px;font-weight:600;color:var(--muted);margin-top:4px}
+.opt .zh2,.check .zh2,.rv .zh2{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.case .zh2{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted)}
 .case{background:var(--bg);border-radius:8px;padding:12px 14px;font-size:15px;margin:10px 0;white-space:pre-line}
 .opts{display:flex;flex-direction:column;gap:9px}
 .opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:9px;padding:11px 13px;background:var(--surface)}
@@ -129,6 +132,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 <footer>只供溫習用。筆記同題目按課堂講義整理，答案以老師講法為準。</footer>
 </div>
 <script src="data.js"></script>
+<script src="zh-mcq.js"></script>
+<script src="zh-saq.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -136,6 +141,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const TOPICS=window.TOPICS, MCQ=window.MCQ, SAQ=window.SAQ;
+const MZ=window.MCQ_ZH||[],SZ=window.SAQ_ZH||[];
+const mz=q=>MZ[MCQ.indexOf(q)]||{},sz=q=>SZ[SAQ.indexOf(q)]||{};
+const tw=h=>h.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,"</table></div>");
+const st=(z,e)=>z&&e?z.split("（"+e+"）").join("").trim()||z:z;
+const zh=t=>t?`<span class="zh2">${esc(t)}</span>`:"";
 const topicName=id=>(TOPICS.find(t=>t.id===id)||{}).title||id;
 const view=$("#view");
 let timerId=null;
@@ -156,7 +166,7 @@ function note(i){
   const t=TOPICS[i];const seen=store.get("c2-seen",{});seen[t.id]=1;store.set("c2-seen",seen);
   const nq=MCQ.filter(q=>q.t===t.id).length+SAQ.filter(q=>q.t===t.id).length;
   view.innerHTML=`<div class="card note"><div class="row between"><span class="chip">${esc(t.lec)}</span><span class="muted">${i+1} / ${TOPICS.length}</span></div>
-  <h2 style="margin-top:8px">${esc(t.title)}</h2><div class="zh">${esc(t.zh)}</div>${t.html.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,"</table></div>")}</div>
+  <h2 style="margin-top:8px">${esc(t.title)}</h2><div class="zh">${esc(t.zh)}</div>${tw(t.html)}</div>
   <div class="row between" style="margin-top:12px">
    <button class="btn ghost" id="pv" ${i?"":"disabled"}>← 上一課</button>
    ${nq?`<button class="btn solid" id="pq">練呢課 ${nq} 題</button>`:""}
@@ -190,8 +200,8 @@ function runMcq(qs,label){
     view.innerHTML=`<div class="card"><div class="bar"><span>${esc(label)}</span><span class="grow"></span><span>${i+1} / ${qs.length}</span><span>✓ ${right}</span></div>
     <div class="progress" style="margin-top:8px"><i style="width:${i/qs.length*100}%"></i></div>
     <div style="margin-top:12px"><span class="chip">${esc(topicName(q.t))}</span></div>
-    <div class="qtext">${esc(q.q)}</div>
-    <div class="opts">${order.map((k,n)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[n]}</span><span>${esc(q.o[k])}</span></button>`).join("")}</div>
+    <div class="qtext">${esc(q.q)}${zh(mz(q).q)}</div>
+    <div class="opts">${order.map((k,n)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[n]}</span><span>${esc(q.o[k])}${zh(st((mz(q).o||[])[k],q.o[k]))}</span></button>`).join("")}</div>
     <div id="ex"></div><div class="row between" style="margin-top:14px"><button class="btn ghost" id="qt">結束</button><button class="btn solid" id="nx" hidden>${i<qs.length-1?"下一題 →":"睇結果"}</button></div></div>`;
     view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
       if(b.classList.contains("locked"))return;const k=+b.dataset.k,ok=k===q.a;answered++;if(ok)right++;markWrong(q,ok);
@@ -205,12 +215,12 @@ function runMcq(qs,label){
 }
 function saqCard(q,ansKey){
   return `<div style="margin-top:6px"><span class="chip w">${esc(topicName(q.t))}</span>${q.m?` <span class="chip">${q.m} 分</span>`:""}</div>
-  ${q.c?`<div class="case">${esc(q.c)}</div>`:""}<div class="qtext">${esc(q.q)}</div>
+  ${q.c?`<div class="case">${esc(q.c)}${zh(sz(q).c)}</div>`:""}<div class="qtext">${esc(q.q)}${zh(sz(q).q)}</div>
   <textarea id="ans" placeholder="喺度寫你嘅答案（唔會上載，只存喺你部機）">${esc(store.get(ansKey,""))}</textarea>`;
 }
 function modelHtml(q,checked){
-  return `<div class="model"><b>評分要點（自己剔中咗邊幾點）</b>${q.p.map((p,k)=>`<label class="check"><input type="checkbox" data-k="${k}" ${checked&&checked[k]?"checked":""}><span>${esc(p)}</span></label>`).join("")}
-  <details style="margin-top:8px"><summary><b>參考答案</b></summary><div class="note" style="margin-top:6px">${q.a.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,"</table></div>")}</div></details></div>`;
+  return `<div class="model"><b>評分要點（自己剔中咗邊幾點）</b>${q.p.map((p,k)=>`<label class="check"><input type="checkbox" data-k="${k}" ${checked&&checked[k]?"checked":""}><span>${esc(p)}${zh((sz(q).p||[])[k])}</span></label>`).join("")}
+  <details style="margin-top:8px"><summary><b>參考答案（English）</b></summary><div class="note" style="margin-top:6px">${tw(q.a)}</div></details>${sz(q).a?`<details style="margin-top:8px"><summary><b>參考答案（中文翻譯）</b></summary><div class="note" style="margin-top:6px">${tw(sz(q).a)}</div></details>`:""}</div>`;
 }
 function runSaq(qs,i){
   const q=qs[i];const key="c2-saq-"+SAQ.indexOf(q);
@@ -246,9 +256,9 @@ function exam(m,i){
     const s=Math.floor(left/1000);el.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;el.classList.toggle("low",left<5*60000)}
   function draw(){
     const isM=i<m.mcq.length;let body;
-    if(isM){const q=MCQ[m.mcq[i]];body=`<div style="margin-top:6px"><span class="chip">第 ${i+1} 題 · 選擇題</span></div><div class="qtext">${esc(q.q)}</div>
-      <div class="opts">${(m.ord?m.ord[i]:[0,1,2,3]).map((k,n)=>`<button class="opt ${m.ans[i]===k?"sel":""}" data-k="${k}"><span class="k">${"ABCD"[n]}</span><span>${esc(q.o[k])}</span></button>`).join("")}</div>`}
-    else{const q=SAQ[m.saq[i-m.mcq.length]];body=`<div style="margin-top:6px"><span class="chip">第 ${i+1} 題 · 個案題（30 分）</span></div>${q.c?`<div class="case">${esc(q.c)}</div>`:""}<div class="qtext">${esc(q.q)}</div>
+    if(isM){const q=MCQ[m.mcq[i]];body=`<div style="margin-top:6px"><span class="chip">第 ${i+1} 題 · 選擇題</span></div><div class="qtext">${esc(q.q)}${zh(mz(q).q)}</div>
+      <div class="opts">${(m.ord?m.ord[i]:[0,1,2,3]).map((k,n)=>`<button class="opt ${m.ans[i]===k?"sel":""}" data-k="${k}"><span class="k">${"ABCD"[n]}</span><span>${esc(q.o[k])}${zh(st((mz(q).o||[])[k],q.o[k]))}</span></button>`).join("")}</div>`}
+    else{const q=SAQ[m.saq[i-m.mcq.length]];body=`<div style="margin-top:6px"><span class="chip">第 ${i+1} 題 · 個案題（30 分）</span></div>${q.c?`<div class="case">${esc(q.c)}${zh(sz(q).c)}</div>`:""}<div class="qtext">${esc(q.q)}${zh(sz(q).q)}</div>
       <textarea id="ans" placeholder="寫低你嘅答案">${esc(m.txt[i]||"")}</textarea>`}
     view.innerHTML=`<div class="card"><div class="bar"><span>模擬考</span><span class="grow"></span><span class="timer" id="tm">--:--</span></div>
     <div class="qgrid">${Array.from({length:total},(_,k)=>`<button class="cell ${k===i?"cur":""} ${(k<m.mcq.length?m.ans[k]!=null:(m.txt[k]||"").trim())?"done":""}" data-k="${k}">${k+1}</button>`).join("")}</div>
@@ -272,9 +282,9 @@ function review(m){
     <p class="muted">個案題：對住評分要點，剔你答案有寫到嘅點，分數會自動計。</p>
     <div class="qgrid">${m.mcq.map((qi,k)=>`<span class="cell ${m.ans[k]===MCQ[qi].a?"r":"x"}">${k+1}</span>`).join("")}</div>
     <div class="row" style="margin-top:12px"><button class="btn solid" id="sv">記錄成績</button><button class="btn" id="nw">再做一份</button></div></div>
-    ${m.saq.map((qi,k)=>{const q=SAQ[qi];return `<div class="card" style="margin-top:12px"><span class="chip w">個案題 ${m.mcq.length+k+1}</span>${q.c?`<div class="case">${esc(q.c)}</div>`:""}<div class="qtext">${esc(q.q)}</div>
+    ${m.saq.map((qi,k)=>{const q=SAQ[qi];return `<div class="card" style="margin-top:12px"><span class="chip w">個案題 ${m.mcq.length+k+1}</span>${q.c?`<div class="case">${esc(q.c)}${zh(sz(q).c)}</div>`:""}<div class="qtext">${esc(q.q)}${zh(sz(q).q)}</div>
       <div class="case" style="white-space:pre-wrap"><b>你嘅答案：</b>\n${esc(m.txt[m.mcq.length+k]||"（冇作答）")}</div><div data-s="${k}">${modelHtml(q,m.self[k])}</div></div>`}).join("")}
-    <div class="card" style="margin-top:12px"><h2>選擇題對答案</h2>${m.mcq.map((qi,k)=>{const q=MCQ[qi],ok=m.ans[k]===q.a;return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${k+1}. ${esc(q.q)}</b><div class="muted">你揀：${m.ans[k]!=null?esc(q.o[m.ans[k]]):"未答"}　${ok?"✓":`✗　答案：${esc(q.o[q.a])}`}</div><div style="font-size:14px">${esc(q.e)}</div></div>`}).join("")}</div>`;
+    <div class="card" style="margin-top:12px"><h2>選擇題對答案</h2>${m.mcq.map((qi,k)=>{const q=MCQ[qi],ok=m.ans[k]===q.a;return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="rv"><b>${k+1}. ${esc(q.q)}</b>${zh(mz(q).q)}</div><div class="muted">你揀：${m.ans[k]!=null?esc(q.o[m.ans[k]])+(mz(q).o?`（${esc(mz(q).o[m.ans[k]])}）`:""):"未答"}　${ok?"✓":`✗　答案：${esc(q.o[q.a])}${mz(q).o?`（${esc(mz(q).o[q.a])}）`:""}`}</div><div style="font-size:14px">${esc(q.e)}</div></div>`}).join("")}</div>`;
     view.querySelectorAll("[data-s] input").forEach(cb=>cb.onchange=()=>{const k=+cb.closest("[data-s]").dataset.s;m.self[k]=m.self[k]||{};m.self[k][cb.dataset.k]=cb.checked;store.set("c2-mock",m);
       const s=saqScore();$("#ss").textContent=s;$("#sc").textContent=mcqScore+s});
     $("#sv").onclick=()=>{const h=store.get("c2-mock-hist",[]);const d=new Date();h.push({d:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s:mcqScore+saqScore(),t:max});store.set("c2-mock-hist",h);

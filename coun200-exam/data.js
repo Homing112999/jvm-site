@@ -11,11 +11,11 @@ html:`
 <li><b>冰山比喻：</b>表面睇到嘅係說話、態度、身體語言；水底係信念、價值觀、偏見、經歷、感受。</li>
 <li><b>流程：</b>第 1 節 intake（同意、建立關係、presenting problem、初步概念化）→ 第 2–4 節擴展概念化 → 第 5 節起介入 → 最後一節 termination。</li></ul>
 <table><tr><th>P</th><th>老師定義</th><th>問自己</th></tr>
-<tr><td><b>Presenting</b> concerns</td><td>What is the major concern/issue of client?</td><td>佢而家主要困擾係乜？</td></tr>
-<tr><td><b>Predisposing</b> factors</td><td>Any childhood or genetic factors that affect current concerns?</td><td>早期／遺傳因素？</td></tr>
-<tr><td><b>Precipitating</b> factors</td><td>Trigger of current concerns</td><td>觸發點係乜？</td></tr>
-<tr><td><b>Perpetuating</b> factors</td><td>Factors that maintain current concerns</td><td>乜嘢令問題持續？</td></tr>
-<tr><td><b>Protective</b> factors</td><td>Client's strengths, resources or environmental factors that help</td><td>有咩強項同資源？</td></tr></table>
+<tr><td><b>Presenting</b> concerns</td><td>What is the major concern/issue of client?<br><span class="zh">案主主要嘅困擾／問題係乜？</span></td><td>佢而家主要困擾係乜？</td></tr>
+<tr><td><b>Predisposing</b> factors</td><td>Any childhood or genetic factors that affect current concerns?<br><span class="zh">有冇童年或遺傳因素影響而家嘅困擾？</span></td><td>早期／遺傳因素？</td></tr>
+<tr><td><b>Precipitating</b> factors</td><td>Trigger of current concerns<br><span class="zh">觸發而家困擾嘅事件</span></td><td>觸發點係乜？</td></tr>
+<tr><td><b>Perpetuating</b> factors</td><td>Factors that maintain current concerns<br><span class="zh">令困擾持續嘅因素</span></td><td>乜嘢令問題持續？</td></tr>
+<tr><td><b>Protective</b> factors</td><td>Client's strengths, resources or environmental factors that help<br><span class="zh">案主嘅強項、資源或有幫助嘅環境因素</span></td><td>有咩強項同資源？</td></tr></table>
 <h3>老師嘅 Tony 示範答案</h3>
 <ul><li><b>Presenting：</b>academic anxiety；nausea、poor sleep。</li>
 <li><b>Predisposing：</b>父母對佢學業嘅期望同失望；同兄弟姊妹比較。</li>
@@ -26,35 +26,35 @@ html:`
 
 {id:"freud", lec:"L2 Psychoanalytic Therapy", title:"Freud: Unconscious & Personality", zh:"佛洛依德：潛意識、人格結構",
 html:`
-<h3>View of human nature</h3>
-<ul><li>"Behavior is determined by <b>irrational forces, unconscious motivations, and biological and instinctual drives</b>."（決定論）</li>
+<h3>View of human nature 人性觀</h3>
+<ul><li>"Behavior is determined by <b>irrational forces, unconscious motivations, and biological and instinctual drives</b>."<br><span class="zh">行為由非理性力量、潛意識動機、生物及本能驅力決定（決定論 deterministic）。</span></li>
 <li>行為大多受潛意識影響（unconscious motivation、本能、衝動同禁制嘅衝突、defense mechanism），亦由<b>早期發展（童年經驗）</b>塑造。</li>
 <li><b>Life instincts</b>：求生存、成長、創造、快樂（libido）。<b>Death instincts</b>：攻擊驅力，潛意識想死或傷害自己／他人。</li></ul>
-<h3>Structure of personality</h3>
+<h3>Structure of personality 人格結構</h3>
 <table><tr><th>部分</th><th>原則</th><th>老師比喻／特徵</th></tr>
 <tr><td><b>Id</b></td><td>Pleasure principle</td><td>"Demanding child"；追求本能需要、避免痛苦；大部分喺潛意識</td></tr>
 <tr><td><b>Ego</b></td><td>Reality principle</td><td>"Traffic cop"；用現實、邏輯思考定計劃；控制意識同人格</td></tr>
 <tr><td><b>Superego</b></td><td>Moral principle</td><td>"Judge"；抑制 id 衝動，推 ego 追求道德目標</td></tr></table>
-<h3>The unconscious（everything comes from the unconscious）</h3>
+<h3>The unconscious 潛意識（everything comes from the unconscious 一切源於潛意識）</h3>
 <ul><li>心靈好似冰山，大部分喺水面以下。潛意識儲存所有經驗、記憶同<b>被壓抑嘅材料</b>。</li>
 <li>需要同動機往往唔受意識控制；潛意識係 <b>neurotic symptoms and behaviours 嘅根源</b>。</li>
 <li>證據：夢、口誤（slips of the tongue）、催眠後暗示、free association 同投射測驗嘅材料。</li></ul>
-<h3>Anxiety</h3>
+<h3>Anxiety 焦慮</h3>
 <ul><li>由壓抑咗嘅感受、記憶、慾望、經驗而嚟嘅恐懼感；源自 id、ego、superego 之間嘅衝突。</li>
 <li><b>當 ego 控制唔到焦慮，就會用 ego-defense behaviour。</b></li></ul>
-<h3>Psychosexual stages</h3>
+<h3>Psychosexual stages 心性發展階段</h3>
 <p>Oral (0–1，信任) → Anal (1–3，獨立、表達負面情緒) → Phallic (3–6，Oedipus / Electra complex) → Latency (6–12，社交) → Genital (12+)。<b>Fixation</b>：某階段滿足太少或太多 → 停滯，去唔到下一階段。</p>
-<h3>Therapy goals & techniques</h3>
-<ul><li>目標：<b>make the unconscious conscious</b>（得到 insight）；<b>strengthen the ego</b>（行為更基於現實）。</li>
+<h3>Therapy goals & techniques 治療目標同技巧</h3>
+<ul><li>目標：<b>make the unconscious conscious</b>（令潛意識變成意識，得到 insight 洞察）；<b>strengthen the ego</b>（強化自我，令行為更基於現實）。</li>
 <li><b>Free association</b>（核心技巧，乜都講、唔審查）；<b>interpretation</b>；<b>dream analysis</b>（"royal road to the unconscious"；latent content ＝ 隱藏象徵意義，manifest content ＝ 可接受嘅表面內容）；投射測驗（Rorschach、TAT、House-Tree-Person）。</li></ul>
-<h3>Contributions / Limitations</h3>
+<h3>Contributions / Limitations 貢獻／限制</h3>
 <ul><li><b>貢獻：</b>詳細描述人格結構；令「潛意識」成為行為決定因素（transference、countertransference、resistance、anxiety、defense）。</li>
 <li><b>限制：</b>訓練同治療過程好長；忽略文化同人際因素；較難應用喺日常生活問題；可驗證性同實證效度弱。</li></ul>`},
 
 {id:"defense", lec:"L2 Psychoanalytic Therapy", title:"Ego Defense Mechanisms", zh:"自我防衛機制",
 html:`
 <p>Ego-defense mechanisms：幫人應付焦慮、防止 ego 被淹沒；係有適應價值嘅正常行為。</p>
-<div class="key"><b>兩個共同特徵（必背）：</b>① 佢哋 <b>deny or distort reality</b>（否認或扭曲現實）；② 佢哋 <b>operate on an unconscious level</b>（喺潛意識運作）。<br>當佢變成逃避現實嘅<b>生活模式</b>，就會出問題。</div>
+<div class="key"><b>兩個共同特徵（必背）：</b>① They <b>deny or distort reality</b> 否認或扭曲現實；② They <b>operate on an unconscious level</b> 喺潛意識層面運作。<br>當佢變成逃避現實嘅<b>生活模式</b>，就會出問題。</div>
 <h3>老師講義列出嘅 7 個</h3>
 <table><tr><th>機制</th><th>定義</th><th>老師例子</th></tr>
 <tr><td><b>Repression</b></td><td>潛意識地將威脅／痛苦嘅思想感受擋出意識</td><td>忘記童年被虐待嘅經歷</td></tr>
@@ -77,17 +77,17 @@ html:`
 
 {id:"relationship", lec:"L2–L3 Psychoanalytic Therapy", title:"Therapist–Client Relationship", zh:"治療關係：移情、反移情、阻抗、修通",
 html:`
-<h3>Therapist's role: blank screen</h3>
+<h3>Therapist's role: blank screen 治療師角色：空白屏幕</h3>
 <ul><li>匿名、不批判嘅立場；避免 self-disclosure；<b>促進 transference 出現</b>。</li>
 <li>Psychodynamic therapy 係精簡、縮短咗嘅古典精神分析。</li></ul>
 <table><tr><th>概念</th><th>老師定義</th><th>例子</th></tr>
-<tr><td><b>Transference</b></td><td>Client's unconscious shifting of feelings, attitudes and fantasies <b>to the therapist</b>；client 將未完成／被壓抑嘅投射放落 therapist 身上；係對過去重要他人嘅潛意識反應</td><td>Client 覺得輔導員好似佢嚴厲嘅爸爸，對輔導員發脾氣</td></tr>
-<tr><td><b>Countertransference</b></td><td><b>Therapist's own unconscious emotional responses/reactions to the client</b>（輔導員將自己感受投射到 client）</td><td>輔導員見 client 似自己細佬，變得過度保護</td></tr>
+<tr><td><b>Transference</b></td><td>Client's unconscious shifting of feelings, attitudes and fantasies <b>to the therapist</b>.<br><span class="zh">案主潛意識地將感受、態度同幻想轉移到治療師身上；係對過去重要他人嘅潛意識反應。</span></td><td>Client 覺得輔導員好似佢嚴厲嘅爸爸，對輔導員發脾氣</td></tr>
+<tr><td><b>Countertransference</b></td><td><b>Therapist's own unconscious emotional responses/reactions to the client</b>.<br><span class="zh">治療師自己對案主嘅潛意識情緒反應（將自己感受投射到案主身上）。</span></td><td>輔導員見 client 似自己細佬，變得過度保護</td></tr>
 <tr><td><b>Resistance</b></td><td>任何思想、感受、態度，凡係妨礙治療、唔願帶出潛意識材料；要探索佢，令 client 覺察被壓抑嘅衝動同感受</td><td>遲到、一講爸爸就轉話題</td></tr>
 <tr><td><b>Working-through</b></td><td>深入探索潛意識材料同防衛（多數源於童年），從而產生改變</td><td>反覆探索同一童年衝突，直至 insight 變成行為改變</td></tr></table>
 <h3>Resistance 嘅臨床表現（L3）</h3>
 <p>Silence；affect（冷漠、抽離、<b>不恰當情緒</b>）；姿勢僵硬或動作過多；停留喺某段時間；講瑣事或外在事件；迴避話題；<b>遲到、缺席</b>；有意識嘅秘密；<b>frequent cheerful hours</b>。</p>
-<ul><li><b>Analysis of transference</b>：得到 here-and-now insight，睇到過去點樣影響而家。</li>
+<ul><li><b>Analysis of transference</b> 移情分析：achieve here-and-now insight into the influence of the past on present functioning（喺此時此地洞察過去點樣影響而家）。</li>
 <li>處理 countertransference：自我覺察、supervision、個人治療（L1：新手輔導員要學識覺察自己嘅 countertransference）。</li></ul>
 <div class="key">記法：<b>Trans</b>ference ＝ client → therapist；<b>Counter</b>transference ＝ therapist → client（反方向）。</div>`},
 
@@ -95,30 +95,30 @@ html:`
 html:`
 <p>講義只係一兩行帶過，快速溫就得。</p>
 <ul><li><b>Jung：</b><b>collective unconscious</b>（全人類共有嘅原始意象）同 <b>archetypes</b>：
- <ul><li><b>Persona</b>：面具、對外形象</li><li><b>Anima / Animus</b>：男性內在女性面／女性內在男性面</li><li><b>Shadow</b>：黑暗面，"most dangerous & powerful archetype"</li></ul>
+ <ul><li><b>Persona</b>：面具、對外形象</li><li><b>Anima / Animus</b>：男性內在女性面／女性內在男性面</li><li><b>Shadow</b>：黑暗面，"most dangerous & powerful archetype"（最危險、最強大嘅原型）</li></ul>
  目標：<b>individuation</b>（整合成完整嘅自己）。</li>
 <li><b>Adler：</b>inferiority feelings、social interest、lifestyle、birth order、life tasks（社交、愛情婚姻、職業）。Adler 亦係最早嘅家庭治療實踐者之一（family constellation）。</li></ul>`},
 
 {id:"bt", lec:"L4 Behaviour Therapy", title:"Behaviour Therapy", zh:"行為治療：行為係學返嚟",
 html:`
-<h3>Key concepts</h3>
+<h3>Key concepts 主要概念</h3>
 <ul><li>CBT 嘅第一浪；著重<b>可直接觀察嘅行為、現時嘅決定因素、學習經驗</b>。</li>
-<li><b>"Behaviours are learnt"</b> → 可以 unlearn / relearn；行動導向、有實證（焦慮、抑鬱、濫藥、PTSD）。</li></ul>
-<h3>Three learning approaches</h3>
+<li><b>"Behaviours are learnt"</b>（行為係學返嚟）→ 可以 unlearn / relearn（忘記／重新學習）；行動導向、有實證（焦慮、抑鬱、濫藥、PTSD）。</li></ul>
+<h3>Three learning approaches 三種學習方式</h3>
 <ul><li><b>Classical conditioning</b>：透過配對產生反應，行為自動經聯想學會（US、UR、CS、CR、neutral stimulus；Pavlov 隻狗）。</li>
 <li><b>Operant conditioning</b>：行為受後果影響（Skinner）。</li>
 <li><b>Social learning</b>：透過觀察、模仿、modelling 學習，即使冇直接經驗都學到（Bandura）。</li></ul>
-<h3>Reinforcement & Punishment</h3>
+<h3>Reinforcement & Punishment 強化同懲罰</h3>
 <table><tr><th></th><th>Positive（加）</th><th>Negative（減）</th></tr>
 <tr><td><b>Reinforcement</b><br>令好行為 ↑</td><td><b>Positive reinforcement</b>：加入有價值嘅嘢。例：做完功課有多啲玩時間；獎勵、讚賞</td><td><b>Negative reinforcement</b>：移走唔開心嘅嘢。例：取消 quiz；提供舒服溫書環境移走滋擾</td></tr>
 <tr><td><b>Punishment</b><br>令壞行為 ↓</td><td><b>Positive punishment</b>：加入唔開心嘅嘢。例：警告信；犯家規要做家務</td><td><b>Negative punishment</b>：移走有價值嘅嘢。例：冇做功課就冇得用手機</td></tr></table>
 <div class="key">考試陷阱：negative ＝ <b>移走</b>，唔係「壞」。Negative reinforcement 都係令行為<b>增加</b>，唔係懲罰。</div>
-<h3>ABC model（functional assessment）</h3>
+<h3>ABC model 行為 ABC 模式（functional assessment 功能評估）</h3>
 <ul><li><b>A — Antecedent</b>：行為之前嘅事件／情境。<b>B — Behaviour</b>：行為反應。<b>C — Consequence</b>：行為後果。</li>
 <li>例：「半夜碌手機」— A：溫完書好攰／有通知；B：碌到 2 點；C：短暫放鬆（強化）＋第二朝好攰。</li></ul>
-<h3>Therapeutic goals</h3>
+<h3>Therapeutic goals 治療目標</h3>
 <p>增加個人選擇、學新適應行為、消除不適應行為。目標要<b>具體、可量度、雙方同意、實際</b>（"I want to be fit" 太含糊；"每日跑一次馬拉松" 唔實際）。</p>
-<h3>Techniques</h3>
+<h3>Techniques 技巧</h3>
 <ul><li><b>Relaxation</b>（progressive muscle relaxation、呼吸）</li>
 <li><b>Systematic desensitization</b>：基於 classical conditioning；學放鬆 → 逐步（想像）接觸引發焦慮嘅情境 → 脫敏。</li>
 <li><b>Exposure therapy</b>：imaginal、in vivo、<b>flooding</b>（強烈長時間暴露直至焦慮下降）。</li>
@@ -129,9 +129,9 @@ html:`
 html:`
 <ul><li>人點樣<b>感受同行為</b>，受佢點樣<b>理解同賦予經驗意義</b>影響；思想、情緒、身體感覺、行為互相連繫。</li>
 <li>心理困擾係「正常適應功能嘅誇大」；主因係 <b>faulty information processing</b>，解讀錯誤叫做 <b>cognitive distortions</b>。信念唔改，問題容易復發。</li></ul>
-<h3>Negative cognitive triad（維持抑鬱）</h3>
-<ul><li><b>Self</b>（自我批評）："I am a lousy person."</li><li><b>World</b>（悲觀）："Bad things are bound to happen to me."</li><li><b>Future</b>（絕望）："It isn't going to improve."</li></ul>
-<h3>Cognitive distortions（講義 7 個）</h3>
+<h3>Negative cognitive triad 負面認知三角（維持抑鬱）</h3>
+<ul><li><b>Self</b>（自我批評）："I am a lousy person."（我係個差勁嘅人）</li><li><b>World</b>（悲觀）："Bad things are bound to happen to me."（壞事一定會發生喺我身上）</li><li><b>Future</b>（絕望）："It isn't going to improve."（將來唔會好轉）</li></ul>
+<h3>Cognitive distortions 認知扭曲（講義 7 個）</h3>
 <table><tr><th>扭曲</th><th>中文</th><th>意思</th></tr>
 <tr><td><b>Arbitrary inference</b></td><td>任意推論</td><td>冇或好少證據就落結論</td></tr>
 <tr><td><b>Selective abstraction</b></td><td>選擇性概念</td><td>只憑一個細節落結論，忽略其他資料</td></tr>
@@ -141,13 +141,13 @@ html:`
 <tr><td><b>Dichotomous thinking</b></td><td>二分法思維</td><td>非黑即白、all-or-nothing</td></tr>
 <tr><td><b>Magnification & minimization</b></td><td>放大和縮小</td><td>小事化大（making a mountain out of a molehill）；淡化正面嘢</td></tr></table>
 <h3>講義練習題（參考答案）</h3>
-<ul><li>"I failed one quiz, I'll never be good at psychology." → overgeneralization</li>
-<li>"My friend didn't reply. She must secretly hate me." → arbitrary inference</li>
-<li>"I forgot one homework. I'm such a loser." → labeling</li>
-<li>"I spilled coffee, the whole day is ruined." → magnification</li>
-<li>"I'm not perfect, I'm a complete failure." → dichotomous thinking</li>
-<li>"My friend looked upset, it must be my fault." → personalization</li></ul>
-<h3>Automatic thoughts & techniques</h3>
+<ul><li>"I failed one quiz, I'll never be good at psychology."（一次小測唔合格，我永遠都讀唔好心理學） → overgeneralization</li>
+<li>"My friend didn't reply. She must secretly hate me."（朋友冇回覆，佢一定暗地裡憎我） → arbitrary inference</li>
+<li>"I forgot one homework. I'm such a loser."（漏咗一份功課，我真係廢） → labeling</li>
+<li>"I spilled coffee, the whole day is ruined."（倒瀉咗杯咖啡，成日都完蛋） → magnification</li>
+<li>"I'm not perfect, I'm a complete failure."（我唔完美，即係徹底失敗） → dichotomous thinking</li>
+<li>"My friend looked upset, it must be my fault."（朋友好似唔開心，一定係我嘅錯） → personalization</li></ul>
+<h3>Automatic thoughts & techniques 自動思想同技巧</h3>
 <ul><li>Automatic thoughts：被觸發時自動出現，源自底層信念，令 distortions 顯現；唔好詮釋，要探索其意義。</li>
 <li>技巧：<b>Socratic dialogue / questioning</b>（guided discovery、collaborative empiricism、downward arrow；好奇唔批判）、thought records、activity scheduling、behavioural experiment、behavioural rehearsal、skill training。</li></ul>`},
 
@@ -155,10 +155,10 @@ html:`
 html:`
 <ul><li>認知、情緒、行為互為因果；REBT 高度認知、<b>directive</b>。</li>
 <li>人喺童年由重要他人學到 irrational beliefs；將「想要」變成教條式嘅 <b>"shoulds, musts, oughts"</b>。</li></ul>
-<h3>Three basic musts</h3>
-<ol><li>"I <b>must</b> do well and be loved and approved by others."</li><li>"Other people <b>must</b> treat me fairly, kindly and well."</li><li>"The world and my living conditions <b>must</b> be comfortable, gratifying and just."</li></ol>
+<h3>Three basic musts 三個基本「一定要」</h3>
+<ol><li>"I <b>must</b> do well and be loved and approved by others."<br><span class="zh">我一定要做得好，一定要被人愛同認同。</span></li><li>"Other people <b>must</b> treat me fairly, kindly and well."<br><span class="zh">其他人一定要公平、友善噉對我。</span></li><li>"The world and my living conditions <b>must</b> be comfortable, gratifying and just."<br><span class="zh">世界同我嘅生活環境一定要舒適、令人滿足同公平。</span></li></ol>
 <p><b>Should statement</b>：對自己／他人應該點做有固定諗法，期望落空時高估有幾差。例：女仔堅持男朋友一定要同前度斷晒聯絡。</p>
-<h3>ABCDE</h3>
+<h3>ABCDE ABCDE 模式</h3>
 <table><tr><th></th><th>意思</th><th>老師例子</th></tr>
 <tr><td><b>A</b> Activating event</td><td>觸發事件／逆境</td><td>離婚</td></tr>
 <tr><td><b>B</b> Belief</td><td>對 A 嘅（非理性）信念，<b>主要造成 C</b></td><td>覺得係被拒絕、自己失敗</td></tr>
@@ -166,7 +166,7 @@ html:`
 <tr><td><b>D</b> Disputing</td><td>挑戰 "must / should / ought"</td><td>「離婚等於我係失敗者？證據呢？」</td></tr>
 <tr><td><b>E</b> Effective belief</td><td>建立新嘅有效信念</td><td>「段婚姻唔成功，唔代表我冇價值」</td></tr></table>
 <div class="key">重點：係 <b>B 而唔係 A</b> 導致 C。</div>
-<h3>Goals / process / techniques</h3>
+<h3>Goals / process / techniques 目標／過程／技巧</h3>
 <ul><li>目標：將失功能情緒行為變健康；達到 <b>USA</b>（無條件自我接納）、<b>UOA</b>（接納他人）、<b>ULA</b>（接納人生）。</li>
 <li>過程：指出 client 吸收咗嘅 shoulds/musts → 示範佢點樣用不合邏輯思考維持困擾 → 改變思考 → 建立理性人生哲學。</li>
 <li>技巧（multimodal）：認知（改語言、心理教育、功課、disputing）；情緒（rational emotive imagery、幽默、角色扮演、shame-attacking exercises）；行為（BT 技巧）。</li></ul>`},
@@ -192,7 +192,7 @@ Physical：作嘔、瞓得差<br>
 <ul><li>Relaxation：呼吸（防過度換氣、grounding）、5 Finger Breathing、<b>5-4-3-2-1 grounding</b>、guided imagery、progressive muscle relaxation。</li>
 <li><b>Activity record</b>（behavioural activation）：每小時記活動、情緒 0–100 評分，然後安排多啲帶嚟快樂同成就感嘅活動。</li>
 <li>Worksheet "Weighing My Options"：改變行為嘅利弊。</li></ul>
-<h3>CBT contributions / limitations</h3>
+<h3>CBT contributions / limitations CBT 貢獻／限制</h3>
 <ul><li>貢獻：結合認知、情緒、行為技巧；大量研究支持。</li>
 <li>限制：輕視情緒；唔理潛意識同底層衝突；低估 insight；對部分 client 太結構化。</li></ul>`},
 
@@ -201,30 +201,30 @@ html:`
 <ul><li>人本取向著重：<b>治療師嘅個人特質</b>、<b>治療關係嘅質素</b>、個人<b>自我導向成長嘅能力</b>。</li>
 <li>挑戰「輔導員最識」嘅假設：client 係自己嘅專家；唔靠建議、教導、詮釋，而係提供安全空間。</li>
 <li>發展四期：nondirective → client-centered → necessary & sufficient conditions → person-centered。</li></ul>
-<h3>View of human nature</h3>
+<h3>View of human nature 人性觀</h3>
 <ul><li>人本質上<b>值得信任、正面</b>，有能力改變。</li>
 <li><b>Actualizing tendency</b>：與生俱來自我導向改變嘅能力，向住最好嘅自己。環境啱就會向前行 → 治療師要營造 <b>growth-promoting climate</b>。</li></ul>
-<h3>Key concepts</h3>
+<h3>Key concepts 主要概念</h3>
 <ul><li><b>Phenomenological view</b>：一個人對世界嘅感知 ＝ 佢嘅現實（subjective reality）。</li>
 <li><b>Self-concept</b>：「我係邊個？」點樣睇自己。</li>
 <li><b>Congruence</b>：ideal / perceived self 同實際經驗吻合（我覺得自己誠實，朋友都話我誠實）。</li>
 <li><b>Incongruence</b>：經驗唔符合 self-concept（我覺得自己好人，但人哋話我殘忍）→ <b>困擾嘅原因</b>：經驗被視為威脅，唔被整合。</li>
 <li><b>Conditions of worth</b>：「要符合咩條件先覺得自己有價值」（考 A？賺大錢？靚？）。例：父母只喺仔女考 A 時先愛佢 → 內化 → 「我考第一先值得被愛」。</li></ul>
-<div class="key"><b>Counsellor's attitude is the MOST important element</b>——態度同關係比技巧重要。</div>
-<h3>3 core conditions（growth-promoting climate）</h3>
+<div class="key"><b>Counsellor's attitude is the MOST important element</b>（輔導員嘅態度係最重要嘅元素）——態度同關係比技巧重要。</div>
+<h3>3 core conditions 三個核心條件（growth-promoting climate 促進成長嘅氣氛）</h3>
 <table><tr><th>條件</th><th>意思</th></tr>
-<tr><td><b>Congruence</b>（genuineness / realness）</td><td>治療師真實、表裡如一，可以坦白表達感受（"I don't like you beating others."）；感覺一樣做另一樣會阻礙輔導</td></tr>
-<tr><td><b>Unconditional positive regard</b>（acceptance & caring）</td><td>深切真誠關懷 client 呢個人，唔批判；"I don't like you beating others, <b>but I accept you as a person</b>."</td></tr>
-<tr><td><b>Accurate empathic understanding</b></td><td>PCT 嘅基石；好似 client 咁感受佢嘅主觀世界（put yourself in someone's shoes）。<b>Empathy = feel with；sympathy = feel sorry for</b></td></tr></table>
-<h3>Six necessary & sufficient conditions</h3>
+<tr><td><b>Congruence</b>（genuineness / realness）</td><td>治療師真實、表裡如一，可以坦白表達感受（"I don't like you beating others." 我唔鍾意你打人）；感覺一樣做另一樣會阻礙輔導</td></tr>
+<tr><td><b>Unconditional positive regard</b>（acceptance & caring）</td><td>深切真誠關懷 client 呢個人，唔批判；"I don't like you beating others, <b>but I accept you as a person</b>."（我唔鍾意你打人，但我接納你呢個人）</td></tr>
+<tr><td><b>Accurate empathic understanding</b></td><td>PCT 嘅基石；好似 client 咁感受佢嘅主觀世界（put yourself in someone's shoes）。<b>Empathy = feel with（同佢一齊感受）；sympathy = feel sorry for（為佢感到可憐）</b></td></tr></table>
+<h3>Six necessary & sufficient conditions 六個必要及充分條件</h3>
 <ol><li>兩人有 psychological contact</li><li>Client 處於 incongruence（脆弱／焦慮）</li><li>治療師喺關係中 congruent</li><li>治療師有 UPR</li><li>治療師對 client 內在參照框架有 empathy 並表達出嚟</li><li>Client <b>感受到</b>呢份 empathy</li></ol>
-<h3>Goals & process</h3>
+<h3>Goals & process 目標同過程</h3>
 <ul><li>幫 client 更獨立、整合，活得更真實；<b>治療師唔設目標、唔俾答案</b>，協助 client 自己定目標。</li>
 <li>技巧：傳達三個核心條件、being with the client、immediacy、聆聽、reflection of feelings；L7：confrontation（針對 client 現象世界）、<b>tracking</b>、反映矛盾訊息。Microskills：attending、observing、open/closed questions、paraphrasing、summarising、reflection of feeling。</li>
 <li>Group work：輔導員係 facilitator，唔係 leader。</li></ul>
-<h3>Contributions</h3>
+<h3>Contributions 貢獻</h3>
 <ul><li>建立以信任為本嘅治療關係，成為心理治療核心；UPR、empathy、genuineness 影響所有治療師；著重個人強項；重視研究實證；適用多種治療同場景。</li></ul>
-<h3>Limitations（講義 4 點）</h3>
+<h3>Limitations 限制（講義 4 點）</h3>
 <ul><li>缺乏具體改變技巧。</li><li>只用 reflection 會令治療師被動、冇行動。</li><li>Client 可能需要更多方向、結構同技巧。</li><li>核心條件易明難做。</li>
 <li class="zh">（課本補充：文化上未必適合期望得到建議嘅集體主義 client——講義亦提過亞洲 client 傾向期望指導。）</li></ul>
 <h3>比較表（L6）</h3>
@@ -238,13 +238,13 @@ html:`
 html:`
 <ul><li>de Shazer & Insoo Kim Berg（1980s）；後現代、<b>social constructionism</b>：冇絕對現實，現實由語言塑造；client 係自己生活嘅專家，同治療師共同建構新現實。</li>
 <li>著重<b>將來、目標</b>；淡化過去，唔需要知道問題成因都可以解決；唔需要促進 insight；著重<b>行為改變</b>；目標由 client 決定；樂觀。</li>
-<li>Key themes："If it isn't broken, don't fix it." "If it doesn't work, don't do it again — do something different." "Once you know what works, <b>do more of it</b>."</li>
+<li>Key themes：<br>"If it isn't broken, don't fix it."（冇壞就唔好整）<br>"If it doesn't work, don't do it again — do something different."（唔得就唔好再做，試啲唔同嘅）<br>"Once you know what works, <b>do more of it</b>."（知道乜嘢有用，就做多啲）</li>
 <li>每個問題都有<b>例外</b>；冇問題係恆常不變；細小改變帶來大改變。</li>
 <li><b>Brief</b>：平均 3–8 節，最常見係 1 節；3–5 節成功率約 60%。</li>
 <li><b>Solution-talk</b> 而唔係 problem-talk；治療師採取 <b>not-knowing position</b>。</li></ul>
-<h3>Three client relationships</h3>
+<h3>Three client relationships 三種案主關係</h3>
 <ul><li><b>Customer</b>：同治療師一齊搵解決方法。</li><li><b>Complainant</b>：唔願承擔角色，靠其他人改變。</li><li><b>Visitor</b>：因為其他人（配偶、父母）先嚟，未必覺得有問題。</li></ul>
-<h3>Techniques</h3>
+<h3>Techniques 技巧</h3>
 <table><tr><th>技巧</th><th>例子</th></tr>
 <tr><td><b>Pretherapy change</b></td><td>「約咗見面之後，有冇留意到自己做咗啲咩令焦慮有分別？」</td></tr>
 <tr><td><b>Exception questions</b></td><td>「有冇一次你冇平時咁 overwhelmed？」→ <b>amplify</b>：「你點做到？嗰陣有咩唔同？點先可以多啲發生？」</td></tr>
@@ -257,16 +257,16 @@ html:`
 <li>「就算由 0 去到 1，都係進步、有分別。」</li>
 <li>亦可問信心同意願：「你有幾大信心達到你嘅奇蹟？」「有幾願意付出努力？」</li>
 <li>（課本補充）0 ＝ 最差／問題最嚴重；10 ＝ 奇蹟發生／目標達到。跟進：「點解係 3 唔係 0？」「去到 4 會係點？」</li></ul>
-<h3>Well-formed goals</h3>
+<h3>Well-formed goals 良好目標</h3>
 <p>正面、具體、細小可達到、相關、對 client 重要；具體可量度嘅行為。模糊描述要澄清：「我生活失控」→「具體發生咗咩？」→「過去兩星期我冇一日準時返工。」</p>
-<h3>Contributions / Limitations</h3>
+<h3>Contributions / Limitations 貢獻／限制</h3>
 <ul><li>貢獻：強項取向；唔怪責 client；問題形式令 client 用新角度睇自己；短而有效。</li>
 <li>限制：容易機械式依賴幾個技巧；對治療關係重視不足。</li></ul>`},
 
 {id:"family-systems", lec:"L10 Family Therapy", title:"Family Systems Perspective", zh:"家庭系統觀",
 html:`
 <ul><li>個人最好透過評估<b>家庭成員之間嘅互動</b>去理解；成員行為互相連繫；著重系統動力。</li>
-<li>症狀 "often viewed as an <b>expression of habits and patterns within a family</b>"。</li></ul>
+<li>Symptoms are "often viewed as an <b>expression of habits and patterns within a family</b>"（症狀通常被視為家庭內習慣同模式嘅表現）。</li></ul>
 <h3>成員問題行為可能（4 個假設）</h3>
 <ol><li>對家庭有某種<b>作用</b></li><li>被家庭過程<b>無意中維持</b></li><li>反映家庭<b>無法有效運作</b></li><li>係<b>跨代失功能模式</b>嘅症狀</li></ol>
 <h3>Individual vs systemic therapist（Ann，22 歲，抑鬱兩年）</h3>
@@ -282,7 +282,7 @@ html:`
 html:`
 <ul><li>著重家庭內嘅<b>互動模式</b>。</li>
 <li><b>Goals：</b>減少失功能症狀；透過<b>修改家庭互動規則</b>同<b>建立更合適嘅界線</b>，帶來<b>結構改變</b>。加入消除不良行為嘅策略 → <b>structural-strategic approach</b>。</li></ul>
-<h3>Key concepts</h3>
+<h3>Key concepts 主要概念</h3>
 <ul><li><b>Family structure</b>：家庭點樣組織自己；有權威、通常有 <b>hierarchy</b>；有規則（generic 人人跟、unique 針對個別成員）。</li>
 <li><b>Subsystems</b>：spousal、parent、sibling、祖孫；互相影響角色同行為。</li>
 <li><b>Boundaries</b>：分隔系統、次系統或個人嘅無形界線，保護系統完整。
@@ -290,7 +290,7 @@ html:`
  類型：physical、sexual、financial、emotional、intellectual。</li>
 <li><b>Power difference</b>：成員對結果嘅影響力；失衡會令成員失去角色同身份。</li>
 <li><b>Healthy structure</b>：清晰界線同次系統、權力規則、功能性角色同溝通。</li></ul>
-<h3>Process & techniques</h3>
+<h3>Process & techniques 過程同技巧</h3>
 <ul><li>評估：<b>genogram</b>（符號：conflict、cutoff、distance、enmeshed）。治療師被視為推動改變嘅專家。</li>
 <li><b>Circular questions / reflection</b>：揭示成員嘅看法、人際影響同模式。</li>
 <li><b>Enactment</b>：家人喺治療室演出平時喺屋企嘅互動。</li>
@@ -303,13 +303,13 @@ html:`
 <p>家庭最好用<b>三代角度</b>理解（Multigenerational Family Therapy）。</p>
 <h3>講義 4 個 important concepts</h3>
 <table><tr><th>概念</th><th>重點</th></tr>
-<tr><td><b>1. Differentiation of self</b></td><td>"The ability to separate own <b>intellectual and emotional functioning</b>, intimacy and autonomy from family members"——能夠同家庭分化、自己做決定、少受他人期望影響；承認家庭重要，但頂得住衝突同拒絕。精髓：<b>保持清晰自我而唔被家人影響</b>。<br>高分化：情緒穩定、理性、靈活解難；自覺、明白他人需要、界線有彈性。<br>低分化：控制唔到情緒、情緒主導決定；焦慮嘅關係、<b>emotional cut-off 或 fusion</b>、失去主體性；依賴他人認同 → 焦慮。</td></tr>
+<tr><td><b>1. Differentiation of self</b></td><td>"The ability to separate own <b>intellectual and emotional functioning</b>, intimacy and autonomy from family members"（將自己嘅理智同情緒功能、親密同自主，同家人分開嘅能力）——能夠同家庭分化、自己做決定、少受他人期望影響；承認家庭重要，但頂得住衝突同拒絕。精髓：<b>保持清晰自我而唔被家人影響</b>。<br>高分化：情緒穩定、理性、靈活解難；自覺、明白他人需要、界線有彈性。<br>低分化：控制唔到情緒、情緒主導決定；焦慮嘅關係、<b>emotional cut-off 或 fusion</b>、失去主體性；依賴他人認同 → 焦慮。</td></tr>
 <tr><td><b>2. Triangulation</b></td><td>兩個成員之間張力高，<b>拉第三者入嚟減焦慮</b>（做中間人、轉移焦點）。例：夫妻將仔女拉入衝突。過程：主要關係有衝突 → 爭取仔女支持 → 仔女企一邊，同一方 enmeshed、同另一方疏離。若其中一方保持冷靜、同另外兩人情感連繫，三角可化解。</td></tr>
 <tr><td><b>3. Family projection</b></td><td>父母將自己未解決嘅情緒問題傳到家庭成員身上，令佢被視為家庭問題嘅根源（"patient"）。過程：父母擔心仔女有某問題而過度關注 → 仔女真係出現問題 → 被視為問題來源。</td></tr>
 <tr><td><b>4. Multigenerational transmission</b></td><td>模式、行為、動力同失功能<b>由一代傳到下一代</b>（未解決衝突、創傷、溝通模式）。</td></tr></table>
-<h3>Four reactive patterns</h3>
+<h3>Four reactive patterns 四種反應模式</h3>
 <ul><li><b>Emotional reactivity</b>：被情緒淹沒、反應過大。</li><li><b>Emotional cutoff</b>：情感上疏離家人。</li><li><b>Fusion</b>：同家人融合，分唔開自己。</li><li><b>Differentiation</b>：保持自己思想情緒，同時同家人保持情感連繫。</li></ul>
-<h3>Goals & techniques</h3>
+<h3>Goals & techniques 目標同技巧</h3>
 <ul><li>目標：減低家庭長期焦慮；提升 differentiation of self；增加對家庭情緒系統嘅覺察，促進 <b>de-triangulation</b>。</li>
 <li>技巧：<b>genogram</b>、family history revisit、<b>I-statements</b>（"I feel hurt when you don't listen to me"）、psychoeducation。</li></ul>`},
 
@@ -317,24 +317,24 @@ html:`
 html:`
 <ul><li>Conjoint family therapy／<b>Human Validation Process Model</b>；著重溝通同情感經驗；跨代模式。</li>
 <li>著重治療師同家庭嘅個人關係，<b>技巧次於關係</b>；"making contact"：一致、全然做人，幫成員以情感誠實溝通。</li></ul>
-<h3>Key concepts</h3>
+<h3>Key concepts 主要概念</h3>
 <ul><li><b>Growth and change</b>：幫每個人成長，唔只係解決問題。</li><li><b>Family of origin</b>：原生家庭影響態度行為。</li><li><b>Awareness & expression of feelings</b>。</li>
 <li><b>Self-esteem</b>：人主要驅力係提升自尊；<b>低自尊 → 失功能家庭系統同不一致嘅溝通模式</b>。</li></ul>
-<h3>Communication styles</h3>
+<h3>Communication styles 溝通模式</h3>
 <table><tr><th>模式</th><th>講義定義</th><th>忽略（課本補充）</th></tr>
-<tr><td><b>Placating</b> 討好</td><td>Please others to avoid conflict</td><td>忽略 self；「你話點就點」</td></tr>
-<tr><td><b>Blaming</b> 指責</td><td>Find fault, dictating to protect oneself</td><td>忽略 other；「全部係你錯」、指手指</td></tr>
-<tr><td><b>Super-reasonable</b> 超理智</td><td>Strictly on logic and intellect, ignoring feelings</td><td>忽略 self + other；似電腦</td></tr>
-<tr><td><b>Irrelevant</b> 打岔</td><td>Change subject to distract from tension</td><td>忽略 self + other + context</td></tr>
-<tr><td><b>Leveling / Congruent</b>（functional）</td><td>Communicate openly & honestly</td><td>顧及 self、other、context</td></tr></table>
-<h3>Family sculpting（招牌技巧）</h3>
+<tr><td><b>Placating</b> 討好</td><td>Please others to avoid conflict<br><span class="zh">取悅他人去避免衝突</span></td><td>忽略 self；「你話點就點」</td></tr>
+<tr><td><b>Blaming</b> 指責</td><td>Find fault, dictating to protect oneself<br><span class="zh">挑剔、發號施令去保護自己</span></td><td>忽略 other；「全部係你錯」、指手指</td></tr>
+<tr><td><b>Super-reasonable</b> 超理智</td><td>Strictly on logic and intellect, ignoring feelings<br><span class="zh">只講邏輯同理智，忽略感受</span></td><td>忽略 self + other；似電腦</td></tr>
+<tr><td><b>Irrelevant</b> 打岔</td><td>Change subject to distract from tension<br><span class="zh">轉話題去分散緊張</span></td><td>忽略 self + other + context</td></tr>
+<tr><td><b>Leveling / Congruent</b>（functional）</td><td>Communicate openly & honestly<br><span class="zh">坦誠開放噉溝通</span></td><td>顧及 self、other、context</td></tr></table>
+<h3>Family sculpting 家庭雕塑（招牌技巧）</h3>
 <p>將家人身體擺位去代表情感動力、角色同關係，令隱藏模式變得可見；揭示衝突、促進同理、啟發溝通改變。</p>
 <ol><li>揀場景（例如晚飯時嘅爭執）</li><li>揀角色</li><li>擺出雕塑（placating、blaming、super-reasonable、irrelevant、leveling 姿勢）</li><li>處理：「呢個位置講咗你哋關係啲咩？」「你想點樣改變？」</li></ol>
 <p>其他技巧：family drama、family metaphor、reframing、relabelling。</p>
-<h3>I-statements</h3>
+<h3>I-statements 「我」訊息</h3>
 <ul><li>用「我」表達自己感受同需要，而唔係指責對方（"You always…"）。Bowen 同 Satir 都用。</li>
 <li>格式：<b>I feel ___ when ___ (because ___). I would like ___.</b></li>
-<li>例："I feel hurt when you don't listen to me."</li>
+<li>例："I feel hurt when you don't listen to me."（你唔聽我講嘢嗰陣，我覺得好受傷。）</li>
 <li>作用：減少對方防衛，促進 congruent communication 同 differentiation。</li></ul>`}
 ];
 
