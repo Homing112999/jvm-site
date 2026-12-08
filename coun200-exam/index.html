@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COUN200 期末溫習</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#284a5c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="COUN200">
+<style>
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+:root{
+  --bg:#f4f1ea; --surface:#fff; --ink:#1d2328; --muted:#5d666e; --line:#ddd8cd;
+  --accent:#284a5c; --accent-soft:#e3edf2; --good:#2f7a4a; --good-soft:#e3f2e8; --bad:#b8452c; --bad-soft:#f8e6e1;
+  --warm:#e58c66; --warm-soft:#fbeee6; --on-accent:#fff;
+  --f-body:"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif;
+  --f-mono:ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14181b; --surface:#1d2226; --ink:#ebe8e1; --muted:#a2abb2; --line:#30373d;
+  --accent:#8fc1d8; --accent-soft:#1c2c35; --good:#5cc483; --good-soft:#16301f; --bad:#ff8466; --bad-soft:#3a1e17;
+  --warm:#f0a07c; --warm-soft:#3a271d; --on-accent:#14181b; color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 60px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+h1{font-size:26px;font-weight:900;margin:0;line-height:1.25}
+h2{font-size:20px;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 6px;color:var(--accent)}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;position:sticky;top:8px;z-index:5}
+.tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 4px;border-radius:7px;font-weight:700;font-size:15px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.tab:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.muted{color:var(--muted);font-size:14px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.item:hover{border-color:var(--accent)}
+.item:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.item .n{font-family:var(--f-mono);font-weight:700;color:var(--accent);width:28px;flex:none}
+.item .tt{flex:1;min-width:0}
+.item .tt b{display:block;font-size:15px}
+.item .tt span{font-size:13px;color:var(--muted)}
+.item .st{font-size:12px;font-family:var(--f-mono);color:var(--muted)}
+.note{font-size:15.5px}
+.note ul{padding-left:20px;margin:6px 0}
+.note li{margin:3px 0}
+.note table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}.tw table{margin:0}
+.note td,.note th{overflow-wrap:anywhere}
+.note th,.note td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.note th{background:var(--accent-soft)}
+.note .key{background:var(--warm-soft);border-left:4px solid var(--warm);padding:10px 12px;border-radius:6px;margin:10px 0}
+.note .zh{color:var(--muted)}
+.btn{all:unset;cursor:pointer;padding:10px 16px;border-radius:9px;font-weight:700;font-size:15px;border:1.5px solid var(--accent);color:var(--accent);text-align:center}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{border-color:var(--line);color:var(--muted);font-weight:500}
+.btn:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.big[disabled]{opacity:.5;cursor:default}
+.big{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.big:hover{border-color:var(--accent)}
+.big:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.big b{font-size:16px}.big span{font-size:13px;color:var(--muted)}
+.big.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.big.primary span{color:inherit;opacity:.85}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:14px}
+.bar .grow{flex:1}
+.timer{padding:3px 10px;border-radius:5px;background:var(--warm-soft);color:var(--warm);font-weight:700}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.chip.w{background:var(--warm-soft);color:var(--warm)}
+.qtext{font-size:18px;font-weight:700;margin:10px 0 14px;line-height:1.5}
+.case{background:var(--bg);border-radius:8px;padding:12px 14px;font-size:15px;margin:10px 0;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:9px;padding:11px 13px;background:var(--surface)}
+.opt:hover{border-color:var(--muted)}
+.opt:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.opt .k{font-family:var(--f-mono);font-weight:700;width:20px;flex:none;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.locked{cursor:default}
+.explain{margin-top:12px;padding:11px 13px;border-radius:8px;background:var(--bg);font-size:14.5px}
+.explain b.ok{color:var(--good)}.explain b.no{color:var(--bad)}
+textarea{width:100%;min-height:150px;font:inherit;font-size:15px;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.model{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14.5px;cursor:pointer}
+.check input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--good)}
+.score{font-size:44px;font-weight:900;font-family:var(--f-mono);color:var(--accent);line-height:1}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;margin-top:10px}
+.cell{all:unset;cursor:pointer;font-family:var(--f-mono);font-size:12px;text-align:center;padding:6px 0;border-radius:5px;border:1px solid var(--line)}
+.cell.done{background:var(--accent-soft)}
+.cell.cur{border-color:var(--accent);font-weight:700}
+.cell.r{background:var(--good-soft);border-color:var(--good)}
+.cell.x{background:var(--bad-soft);border-color:var(--bad)}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">COUN200 · THEORIES &amp; PRACTICE OF COUNSELLING</div>
+  <h1>期末考溫習</h1>
+  <div class="muted">根據老師畫嘅範圍整理：溫書筆記、分課題練習、計時模擬考。全部喺手機度離線都用得。</div>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" data-v="notes">溫書筆記</button>
+  <button class="tab" role="tab" data-v="practice">練習</button>
+  <button class="tab" role="tab" data-v="mock">模擬考</button>
+</nav>
+<main id="view"></main>
+<footer>只供溫習用。筆記同題目按課堂講義整理，答案以老師講法為準。</footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TOPICS=window.TOPICS, MCQ=window.MCQ, SAQ=window.SAQ;
+const topicName=id=>(TOPICS.find(t=>t.id===id)||{}).title||id;
+const view=$("#view");
+let timerId=null;
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+
+/* ---------- tabs ---------- */
+function go(v,arg){stopTimer();document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));
+  store.set("c2-tab",v);window.scrollTo(0,0);({notes:notesHome,practice:practiceHome,mock:mockHome})[v](arg)}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
+
+/* ---------- notes ---------- */
+function notesHome(){
+  const seen=store.get("c2-seen",{});
+  view.innerHTML=`<div class="list">${TOPICS.map((t,i)=>`<button class="item" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="tt"><b>${esc(t.title)}</b><span>${esc(t.zh)}</span></span><span class="st">${seen[t.id]?"✓ 睇咗":""}</span></button>`).join("")}</div>`;
+  view.querySelectorAll(".item").forEach(b=>b.onclick=()=>note(+b.dataset.i));
+}
+function note(i){
+  const t=TOPICS[i];const seen=store.get("c2-seen",{});seen[t.id]=1;store.set("c2-seen",seen);
+  const nq=MCQ.filter(q=>q.t===t.id).length+SAQ.filter(q=>q.t===t.id).length;
+  view.innerHTML=`<div class="card note"><div class="row between"><span class="chip">${esc(t.lec)}</span><span class="muted">${i+1} / ${TOPICS.length}</span></div>
+  <h2 style="margin-top:8px">${esc(t.title)}</h2><div class="zh">${esc(t.zh)}</div>${t.html.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,"</table></div>")}</div>
+  <div class="row between" style="margin-top:12px">
+   <button class="btn ghost" id="pv" ${i?"":"disabled"}>← 上一課</button>
+   ${nq?`<button class="btn solid" id="pq">練呢課 ${nq} 題</button>`:""}
+   <button class="btn ghost" id="nx" ${i<TOPICS.length-1?"":"disabled"}>下一課 →</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" id="bk">← 返目錄</button></div>`;
+  $("#pv").onclick=()=>i&&note(i-1);$("#nx").onclick=()=>i<TOPICS.length-1&&note(i+1);$("#bk").onclick=notesHome;
+  if(nq)$("#pq").onclick=()=>{go("practice");startPractice(t.id)};window.scrollTo(0,0);
+}
+
+/* ---------- practice ---------- */
+function practiceHome(){
+  const wrong=store.get("c2-wrong",[]);
+  view.innerHTML=`<div class="card"><h2>分課題練習</h2><p class="muted">揀題目即刻對答案、睇解釋。選擇題答錯會自動放入「錯題重溫」。個案題寫完可以對照參考答案自己剔分。</p>
+  <div class="row"><select id="tp"><option value="all">全部課題（隨機）</option>${TOPICS.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}</select>
+  <select id="ty"><option value="mcq">選擇題</option><option value="saq">短答／個案題</option></select>
+  <button class="btn solid" id="st">開始</button></div></div>
+  <div class="grid2" style="margin-top:12px">
+   <button class="big" id="wr" ${wrong.length?"":"disabled"}><b>錯題重溫</b><span>${wrong.length?`而家有 ${wrong.length} 題`:"未有錯題"}</span></button>
+   <button class="big" id="cl"><b>清除練習記錄</b><span>錯題同已讀標記</span></button></div>`;
+  $("#st").onclick=()=>{const tp=$("#tp").value;$("#ty").value==="mcq"?startPractice(tp):startSaq(tp)};
+  $("#wr").onclick=()=>{const w=store.get("c2-wrong",[]);if(w.length)runMcq(shuffle(w.map(i=>MCQ[i]).filter(Boolean)),"錯題重溫")};
+  $("#cl").onclick=()=>{if(confirm("清除所有錯題同已讀記錄？")){store.set("c2-wrong",[]);store.set("c2-seen",{});practiceHome()}};
+}
+function startPractice(tp){const qs=MCQ.filter(q=>tp==="all"||q.t===tp);runMcq(tp==="all"?shuffle(qs).slice(0,20):shuffle(qs),tp==="all"?"隨機 20 題":topicName(tp))}
+function startSaq(tp){const qs=SAQ.filter(q=>tp==="all"||q.t===tp);if(!qs.length){alert("呢課未有短答題，試吓選擇題。");return}runSaq(shuffle(qs),0)}
+function markWrong(q,ok){const i=MCQ.indexOf(q);let w=store.get("c2-wrong",[]);if(ok)w=w.filter(x=>x!==i);else if(!w.includes(i))w.push(i);store.set("c2-wrong",w)}
+function runMcq(qs,label){
+  let i=0,right=0,answered=0;
+  function draw(){
+    const q=qs[i];const order=shuffle(q.o.map((_,k)=>k));
+    view.innerHTML=`<div class="card"><div class="bar"><span>${esc(label)}</span><span class="grow"></span><span>${i+1} / ${qs.length}</span><span>✓ ${right}</span></div>
+    <div class="progress" style="margin-top:8px"><i style="width:${i/qs.length*100}%"></i></div>
+    <div style="margin-top:12px"><span class="chip">${esc(topicName(q.t))}</span></div>
+    <div class="qtext">${esc(q.q)}</div>
+    <div class="opts">${order.map((k,n)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[n]}</span><span>${esc(q.o[k])}</span></button>`).join("")}</div>
+    <div id="ex"></div><div class="row between" style="margin-top:14px"><button class="btn ghost" id="qt">結束</button><button class="btn solid" id="nx" hidden>${i<qs.length-1?"下一題 →":"睇結果"}</button></div></div>`;
+    view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(b.classList.contains("locked"))return;const k=+b.dataset.k,ok=k===q.a;answered++;if(ok)right++;markWrong(q,ok);
+      view.querySelectorAll(".opt").forEach(o=>{o.classList.add("locked");if(+o.dataset.k===q.a)o.classList.add("right")});if(!ok)b.classList.add("wrong");
+      $("#ex").innerHTML=`<div class="explain"><b class="${ok?"ok":"no"}">${ok?"答啱":"答錯"}</b>　${esc(q.e)}</div>`;$("#nx").hidden=false;$("#nx").focus()});
+    $("#nx").onclick=()=>{i++;i<qs.length?draw():done()};$("#qt").onclick=done;
+  }
+  function done(){view.innerHTML=`<div class="card"><h2>${esc(label)}：完成</h2><div class="score">${right} / ${answered}</div><p class="muted">答咗 ${answered} 題（共 ${qs.length} 題）</p><p class="muted">答錯嘅題目已經放入「錯題重溫」。</p><div class="row"><button class="btn solid" id="ag">再嚟一次</button><button class="btn" id="bk">返練習目錄</button></div></div>`;
+    $("#ag").onclick=()=>runMcq(shuffle(qs),label);$("#bk").onclick=practiceHome;window.scrollTo(0,0)}
+  draw();
+}
+function saqCard(q,ansKey){
+  return `<div style="margin-top:6px"><span class="chip w">${esc(topicName(q.t))}</span>${q.m?` <span class="chip">${q.m} 分</span>`:""}</div>
+  ${q.c?`<div class="case">${esc(q.c)}</div>`:""}<div class="qtext">${esc(q.q)}</div>
+  <textarea id="ans" placeholder="喺度寫你嘅答案（唔會上載，只存喺你部機）">${esc(store.get(ansKey,""))}</textarea>`;
+}
+function modelHtml(q,checked){
+  return `<div class="model"><b>評分要點（自己剔中咗邊幾點）</b>${q.p.map((p,k)=>`<label class="check"><input type="checkbox" data-k="${k}" ${checked&&checked[k]?"checked":""}><span>${esc(p)}</span></label>`).join("")}
+  <details style="margin-top:8px"><summary><b>參考答案</b></summary><div class="note" style="margin-top:6px">${q.a.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,"</table></div>")}</div></details></div>`;
+}
+function runSaq(qs,i){
+  const q=qs[i];const key="c2-saq-"+SAQ.indexOf(q);
+  view.innerHTML=`<div class="card"><div class="bar"><span>短答／個案題</span><span class="grow"></span><span>${i+1} / ${qs.length}</span></div>${saqCard(q,key)}
+  <div id="md"></div><div class="row between" style="margin-top:14px"><button class="btn ghost" id="bk">結束</button><button class="btn" id="sh">對答案</button><button class="btn solid" id="nx" ${i<qs.length-1?"":"disabled"}>下一題 →</button></div></div>`;
+  $("#ans").oninput=e=>store.set(key,e.target.value);
+  $("#sh").onclick=()=>{$("#md").innerHTML=modelHtml(q);$("#sh").hidden=true};
+  $("#nx").onclick=()=>runSaq(qs,i+1);$("#bk").onclick=practiceHome;
+}
+
+/* ---------- mock exam ---------- */
+const MOCK={mcq:20,saq:2,mins:60};
+function mockHome(){
+  const hist=store.get("c2-mock-hist",[]);const cur=store.get("c2-mock",null);
+  view.innerHTML=`<div class="card"><h2>模擬考</h2><p class="muted">每次隨機抽 ${MOCK.mcq} 條選擇題（每題 2 分）＋ ${MOCK.saq} 條個案題（每題 30 分），限時 ${MOCK.mins} 分鐘。交卷後選擇題自動改；個案題對住評分要點自己剔分。題型係練習用，唔代表真正試卷格式。</p>
+  <div class="grid2"><button class="big primary" id="new"><b>開始新一份模擬卷</b><span>${MOCK.mins} 分鐘計時</span></button>
+  ${cur&&!cur.done?`<button class="big" id="res"><b>繼續未完成嗰份</b><span>剩返 ${Math.max(0,Math.ceil((cur.end-Date.now())/60000))} 分鐘</span></button>`:""}</div></div>
+  ${hist.length?`<div class="card" style="margin-top:12px"><h2>過往成績</h2><div class="list">${hist.slice(-8).reverse().map(h=>`<div class="row between"><span class="muted">${esc(h.d)}</span><b>${h.s} / ${h.t}</b></div>`).join("")}</div></div>`:""}`;
+  $("#new").onclick=()=>{if(cur&&!cur.done&&!confirm("放棄未完成嗰份，開新卷？"))return;newMock()};
+  if($("#res"))$("#res").onclick=()=>exam(store.get("c2-mock"),0);
+}
+function newMock(){
+  const byT={};MCQ.forEach((q,i)=>(byT[q.t]=byT[q.t]||[]).push(i));
+  // spread across topics: round-robin from shuffled topics
+  const pools=shuffle(Object.keys(byT)).map(t=>shuffle(byT[t]));const pick=[];
+  while(pick.length<MOCK.mcq&&pools.some(p=>p.length))for(const p of pools){if(p.length&&pick.length<MOCK.mcq)pick.push(p.pop())}
+  const cases=SAQ.map((q,i)=>i).filter(i=>SAQ[i].c);const saq=shuffle(cases.length>=MOCK.saq?cases:SAQ.map((q,i)=>i)).slice(0,MOCK.saq);
+  const mq=shuffle(pick);const m={mcq:mq,ord:mq.map(()=>shuffle([0,1,2,3])),saq,ans:{},txt:{},end:Date.now()+MOCK.mins*60000,done:false};store.set("c2-mock",m);exam(m,0);
+}
+function exam(m,i){
+  const total=m.mcq.length+m.saq.length;const save=()=>store.set("c2-mock",m);
+  function tick(){const left=m.end-Date.now();const el=$("#tm");if(!el)return;if(left<=0){stopTimer();submit(true);return}
+    const s=Math.floor(left/1000);el.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;el.classList.toggle("low",left<5*60000)}
+  function draw(){
+    const isM=i<m.mcq.length;let body;
+    if(isM){const q=MCQ[m.mcq[i]];body=`<div style="margin-top:6px"><span class="chip">第 ${i+1} 題 · 選擇題</span></div><div class="qtext">${esc(q.q)}</div>
+      <div class="opts">${(m.ord?m.ord[i]:[0,1,2,3]).map((k,n)=>`<button class="opt ${m.ans[i]===k?"sel":""}" data-k="${k}"><span class="k">${"ABCD"[n]}</span><span>${esc(q.o[k])}</span></button>`).join("")}</div>`}
+    else{const q=SAQ[m.saq[i-m.mcq.length]];body=`<div style="margin-top:6px"><span class="chip">第 ${i+1} 題 · 個案題（30 分）</span></div>${q.c?`<div class="case">${esc(q.c)}</div>`:""}<div class="qtext">${esc(q.q)}</div>
+      <textarea id="ans" placeholder="寫低你嘅答案">${esc(m.txt[i]||"")}</textarea>`}
+    view.innerHTML=`<div class="card"><div class="bar"><span>模擬考</span><span class="grow"></span><span class="timer" id="tm">--:--</span></div>
+    <div class="qgrid">${Array.from({length:total},(_,k)=>`<button class="cell ${k===i?"cur":""} ${(k<m.mcq.length?m.ans[k]!=null:(m.txt[k]||"").trim())?"done":""}" data-k="${k}">${k+1}</button>`).join("")}</div>
+    ${body}<div class="row between" style="margin-top:14px"><button class="btn ghost" id="pv" ${i?"":"disabled"}>← 上一題</button><button class="btn" id="sb">交卷</button><button class="btn solid" id="nx" ${i<total-1?"":"disabled"}>下一題 →</button></div></div>`;
+    view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{m.ans[i]=+b.dataset.k;save();draw()});
+    if($("#ans"))$("#ans").oninput=e=>{m.txt[i]=e.target.value;save()};
+    view.querySelectorAll(".cell").forEach(c=>c.onclick=()=>{i=+c.dataset.k;draw();window.scrollTo(0,0)});
+    $("#pv").onclick=()=>{if(i){i--;draw();window.scrollTo(0,0)}};$("#nx").onclick=()=>{if(i<total-1){i++;draw();window.scrollTo(0,0)}};
+    $("#sb").onclick=()=>{const un=m.mcq.filter((_,k)=>m.ans[k]==null).length;if(confirm(un?`仲有 ${un} 條選擇題未答，確定交卷？`:"確定交卷？"))submit(false)};tick();
+  }
+  function submit(auto){stopTimer();m.done=true;save();if(auto)alert("時間到，已自動交卷。");review(m)}
+  stopTimer();timerId=setInterval(tick,1000);draw();
+}
+function review(m){
+  const mcqScore=m.mcq.reduce((s,qi,k)=>s+(m.ans[k]===MCQ[qi].a?2:0),0);
+  m.self=m.self||{};
+  function saqScore(){return m.saq.reduce((s,qi,k)=>{const q=SAQ[qi];const c=m.self[k]||{};const n=q.p.filter((_,j)=>c[j]).length;return s+Math.round(n/q.p.length*30)},0)}
+  function draw(){
+    const tot=mcqScore+saqScore(),max=m.mcq.length*2+m.saq.length*30;
+    view.innerHTML=`<div class="card"><h2>模擬考結果</h2><div class="row" style="align-items:baseline;gap:14px"><span class="score" id="sc">${tot}</span><span class="muted">/ ${max} 分（選擇題 ${mcqScore} / ${m.mcq.length*2}，個案題自評 <span id="ss">${saqScore()}</span> / ${m.saq.length*30}）</span></div>
+    <p class="muted">個案題：對住評分要點，剔你答案有寫到嘅點，分數會自動計。</p>
+    <div class="qgrid">${m.mcq.map((qi,k)=>`<span class="cell ${m.ans[k]===MCQ[qi].a?"r":"x"}">${k+1}</span>`).join("")}</div>
+    <div class="row" style="margin-top:12px"><button class="btn solid" id="sv">記錄成績</button><button class="btn" id="nw">再做一份</button></div></div>
+    ${m.saq.map((qi,k)=>{const q=SAQ[qi];return `<div class="card" style="margin-top:12px"><span class="chip w">個案題 ${m.mcq.length+k+1}</span>${q.c?`<div class="case">${esc(q.c)}</div>`:""}<div class="qtext">${esc(q.q)}</div>
+      <div class="case" style="white-space:pre-wrap"><b>你嘅答案：</b>\n${esc(m.txt[m.mcq.length+k]||"（冇作答）")}</div><div data-s="${k}">${modelHtml(q,m.self[k])}</div></div>`}).join("")}
+    <div class="card" style="margin-top:12px"><h2>選擇題對答案</h2>${m.mcq.map((qi,k)=>{const q=MCQ[qi],ok=m.ans[k]===q.a;return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${k+1}. ${esc(q.q)}</b><div class="muted">你揀：${m.ans[k]!=null?esc(q.o[m.ans[k]]):"未答"}　${ok?"✓":`✗　答案：${esc(q.o[q.a])}`}</div><div style="font-size:14px">${esc(q.e)}</div></div>`}).join("")}</div>`;
+    view.querySelectorAll("[data-s] input").forEach(cb=>cb.onchange=()=>{const k=+cb.closest("[data-s]").dataset.s;m.self[k]=m.self[k]||{};m.self[k][cb.dataset.k]=cb.checked;store.set("c2-mock",m);
+      const s=saqScore();$("#ss").textContent=s;$("#sc").textContent=mcqScore+s});
+    $("#sv").onclick=()=>{const h=store.get("c2-mock-hist",[]);const d=new Date();h.push({d:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`,s:mcqScore+saqScore(),t:max});store.set("c2-mock-hist",h);
+      m.mcq.forEach((qi,k)=>markWrong(MCQ[qi],m.ans[k]===MCQ[qi].a));$("#sv").textContent="已記錄 ✓";$("#sv").disabled=true};
+    $("#nw").onclick=newMock;window.scrollTo(0,0);
+  }
+  draw();
+}
+
+go(store.get("c2-tab","notes"));
+})();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>
