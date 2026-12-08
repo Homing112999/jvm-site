@@ -44,6 +44,10 @@ h3{font-size:16px;margin:16px 0 6px;color:var(--accent)}
 .list{display:flex;flex-direction:column;gap:8px}
 .item{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .item:hover{border-color:var(--accent)}
+.guide-btn{margin-bottom:12px;border:2px solid var(--accent)}
+.gi{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:6px}
+.gs{font-size:14px;line-height:1.6}
+.gi .zh2{display:block;font-size:14px;color:var(--muted)}
 .item:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
 .item .n{font-family:var(--f-mono);font-weight:700;color:var(--accent);width:28px;flex:none}
 .item .tt{flex:1;min-width:0}
@@ -133,7 +137,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 </div>
 <script src="data.js"></script>
 <script src="zh-mcq.js"></script>
-<script src="zh-saq.js"></script>
+<script src="zh-saq.js"></script><script src="guide.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -159,8 +163,23 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
 /* ---------- notes ---------- */
 function notesHome(){
   const seen=store.get("c2-seen",{});
-  view.innerHTML=`<div class="list">${TOPICS.map((t,i)=>`<button class="item" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="tt"><b>${esc(t.title)}</b><span>${esc(t.zh)}</span></span><span class="st">${seen[t.id]?"✓ 睇咗":""}</span></button>`).join("")}</div>`;
-  view.querySelectorAll(".item").forEach(b=>b.onclick=()=>note(+b.dataset.i));
+  view.innerHTML=`<button class="item guide-btn" id="gd"><span class="n">★</span><span class="tt"><b>Exam Guideline 考試範圍</b><span>跟老師 1/12 提示逐項睇（P1–P21）</span></span><span class="st">${seen.guide?"✓ 睇咗":""}</span></button><div class="list">${TOPICS.map((t,i)=>`<button class="item" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="tt"><b>${esc(t.title)}</b><span>${esc(t.zh)}</span></span><span class="st">${seen[t.id]?"✓ 睇咗":""}</span></button>`).join("")}</div>`;
+  view.querySelectorAll(".item[data-i]").forEach(b=>b.onclick=()=>note(+b.dataset.i));
+  $("#gd").onclick=guide;
+}
+function guide(){
+  const seen=store.get("c2-seen",{});seen.guide=1;store.set("c2-seen",seen);
+  const G=window.GUIDE||[];
+  view.innerHTML=`<div class="card note"><span class="chip">Final Exam guideline · 1/12/2026</span>
+  <h2 style="margin-top:8px">Exam Guideline 考試範圍</h2><div class="zh">按老師提示次序排；每項有你筆記嘅提示、講義原文（中英對照），㩒「去課題」睇詳細筆記同練題。</div>
+  ${G.map(g=>`<h3>${esc(g.sec)}</h3>${g.items.map(it=>`<div class="gi"><div class="row between"><span class="chip">${esc(it.p)}</span>${it.mark?'<span class="muted">筆記標咗 x</span>':""}</div>
+   <b>${esc(it.t)}</b><span class="zh2">${esc(it.z)}</span>
+   ${it.hint?`<div class="key">老師提示：${it.hint}</div>`:""}
+   <div class="gs">${it.slide}</div>
+   <button class="btn ghost gg" data-go="${it.go}">去課題：${esc(topicName(it.go))} →</button></div>`).join("")}`).join("")}</div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" id="bk">← 返目錄</button></div>`;
+  view.querySelectorAll(".gg").forEach(b=>b.onclick=()=>note(TOPICS.findIndex(t=>t.id===b.dataset.go)));
+  $("#bk").onclick=notesHome;window.scrollTo(0,0);
 }
 function note(i){
   const t=TOPICS[i];const seen=store.get("c2-seen",{});seen[t.id]=1;store.set("c2-seen",seen);
