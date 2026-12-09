@@ -25,6 +25,10 @@ NAV = [
     ("ai-seo/", "AI SEO"),
     ("meta-ads/", "Meta 廣告"),
 ]
+EXTRA = [
+    ("online-marketing/", "網絡營銷"),
+    ("marketing-plan/", "行銷策劃"),
+]
 INDUSTRIES = [
     ("industries/physio/", "痛症治療店"),
     ("industries/cafe/", "咖啡小食店"),
@@ -239,6 +243,58 @@ PAGES = [
         "related": ["social-media/", "video/"],
     },
     {
+        "slug": "online-marketing/",
+        "title": "網絡營銷・網上營銷香港｜本地店網上宣傳一站式｜JVM",
+        "desc": "香港本地店網絡營銷一站式：IG、Facebook、Threads 社交媒體，真人實拍同 AI 內容，Google 地圖、AI SEO 同 Meta 廣告。首月 HK$3,500 起。",
+        "eyebrow": "網絡營銷",
+        "h1": "香港網絡營銷：本地店網上宣傳一站式",
+        "lede": "網絡營銷即係將你間舖放上客人每日用嘅地方：IG、Threads、Google 地圖、ChatGPT。JVM 幫香港本地店一次過打理。",
+        "blocks": [
+            ("網絡營銷包括乜", [
+                ("社交媒體", "IG、Facebook、Threads 代營運，每篇你批咗先出。"),
+                ("短片內容", "真人團隊上門拍片，或者 AI 內容製作，兩樣分開揀。"),
+                ("Google 地圖同 SEO", "客人搜「附近」嘅時候搵到你。"),
+                ("AI 搜尋", "令 ChatGPT、Gemini 認識同推薦你間舖。"),
+                ("Meta 廣告", "用廣告推最好嘅內容，帶 WhatsApp 查詢。"),
+            ]),
+            ("點樣開始", [
+                ("免費診斷", "WhatsApp 講聲「診斷」，我哋睇你而家卡喺邊。"),
+                ("定優先次序", "唔使一次過做晒，先做最快見效嗰樣。"),
+                ("每月睇數據", "留低有效嘅，唔 work 嘅就換。"),
+            ]),
+        ],
+        "faq": [
+            ("網絡營銷同網上營銷有咩分別？", "意思一樣，都係用網上渠道宣傳，例如社交媒體、Google、廣告同內容。"),
+            ("本地店做網絡營銷要幾錢？", "JVM 首月入門套餐 HK$3,500 起。之後按你揀嘅服務報價，廣告費另計。"),
+            ("一定要每樣都做？", "唔使。我哋會按你間舖嘅情況建議先做邊樣，通常由 IG 同 Google 地圖開始。"),
+        ],
+        "related": ["social-media/", "google-maps/"],
+    },
+    {
+        "slug": "marketing-plan/",
+        "title": "行銷策劃・營銷策劃香港｜本地店推廣計劃｜JVM",
+        "desc": "JVM 幫香港本地店做行銷策劃：現況診斷、目標客同定位、渠道組合、內容日曆、預算同 KPI，一份老闆睇得明、做得到嘅推廣計劃。",
+        "eyebrow": "行銷策劃",
+        "h1": "行銷策劃：一份本地店做得到嘅推廣計劃",
+        "lede": "好多老闆唔係唔肯做宣傳，而係唔知先做邊樣。行銷策劃就係將目標、客人、渠道同預算寫清楚，逐個月照住做。",
+        "blocks": [
+            ("一份行銷策劃包括", [
+                ("現況診斷", "IG、Google 地圖、網站而家做成點，卡喺邊。"),
+                ("目標客同定位", "講俾邊個聽，你同隔籬舖有咩唔同。"),
+                ("渠道組合", "IG、Threads、Google、廣告，邊樣先做。"),
+                ("內容日曆", "每月出乜、幾時出、真人拍定 AI 做。"),
+                ("預算分配", "製作同廣告各用幾多，唔會亂燒錢。"),
+                ("KPI 同檢討", "用查詢同上門人數睇成效，每月調整。"),
+            ]),
+        ],
+        "faq": [
+            ("行銷策劃同營銷策劃有咩分別？", "意思一樣，都係為推廣定一份有目標、有步驟、有預算嘅計劃。"),
+            ("做完策劃，執行係咪要另外搵人？", "唔使。JVM 可以由策劃一直跟到拍片、出 post 同落廣告。"),
+            ("行銷策劃要幾錢？", "首月入門套餐 HK$3,500 起已包診斷同內容系統。較大型嘅策劃按範圍報價。"),
+        ],
+        "related": ["content-marketing/", "ip/"],
+    },
+    {
         "slug": "industries/physio/",
         "title": "痛症治療中心宣傳・物理治療中心推廣｜IG 同 Google 地圖｜JVM",
         "desc": "JVM 幫痛症治療中心、物理治療、跌打推拿做網上宣傳：治療師個人 IP、IG 衛教短片、Google 商家檔案同評價管理。",
@@ -371,7 +427,7 @@ def esc(s):
 
 
 def footer_links(prefix):
-    items = [("", "首頁")] + NAV + INDUSTRIES + [("work/", "作品"), ("blog/", "文章")]
+    items = [("", "首頁")] + NAV + EXTRA + INDUSTRIES + [("work/", "作品"), ("blog/", "文章")]
     return "".join(f'<a href="{prefix}{href}">{esc(label)}</a>' for href, label in items)
 
 
@@ -486,7 +542,7 @@ def render_article(a):
             else:
                 tag, lis = it
                 body += f"<{tag}>" + "".join(f"<li>{esc(x)}</li>" for x in lis) + f"</{tag}>\n"
-    names = dict(NAV + INDUSTRIES)
+    names = dict(NAV + EXTRA + INDUSTRIES)
     rel = "".join(f'<a href="{prefix}{r}">{esc(names[r])}</a>' for r in a["related"])
     return head(a["title"], a["desc"], url, prefix, ld, "article") + f"""<header class="top"><div class="wrap">
 <p class="crumbs"><a href="{prefix}">首頁</a> / <a href="{prefix}blog/">文章</a></p>
@@ -521,7 +577,7 @@ def render_blog_index():
                 "publisher": ORG,
                 "blogPost": [
                     {"@type": "BlogPosting", "headline": a["h1"], "url": BASE + a["slug"], "datePublished": a["date"]}
-                    for a in ARTICLES
+                    for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True)
                 ],
             },
             crumbs_ld([("首頁", BASE), ("文章", url)]),
@@ -529,7 +585,7 @@ def render_blog_index():
     }
     items = "".join(
         f'<a href="{prefix}{a["slug"]}"><b>{esc(a["h1"])}</b><span>{esc(a["desc"])}</span></a>'
-        for a in ARTICLES
+        for a in sorted(ARTICLES, key=lambda x: x["date"], reverse=True)
     )
     return head(title, desc, url, prefix, ld) + f"""<header class="top"><div class="wrap">
 <p class="crumbs"><a href="{prefix}">首頁</a> / 文章</p>
@@ -594,7 +650,7 @@ def render(p):
         f"<details{' open' if i == 0 else ''}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
         for i, (q, a) in enumerate(p["faq"])
     )
-    names = dict(NAV + INDUSTRIES)
+    names = dict(NAV + EXTRA + INDUSTRIES)
     rel = "".join(f'<a href="{prefix}{r}">{esc(names[r])}</a>' for r in p["related"])
     return f"""<!doctype html>
 <html lang="zh-HK">
