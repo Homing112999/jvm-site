@@ -8,9 +8,10 @@ import json
 import os
 
 from articles import ARTICLES
+from works import IG_POSTERS, META, WORKS
 
 BASE = "https://justvibingmedia.com/"
-LASTMOD = "2026-11-30"
+LASTMOD = "2026-12-09"
 WA = "https://wa.me/85259932444?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%20JVM%20%E6%9C%8D%E5%8B%99"
 EMAIL = "justvibingmedia8@gmail.com"
 
@@ -63,7 +64,7 @@ PAGES = [
     {
         "slug": "social-media/",
         "title": "IG代營運・Facebook專頁管理・Threads營運｜香港社交媒體代理｜JVM",
-        "desc": "香港本地店 IG 代營運、IG 代管、Facebook 專頁管理同 Threads 營運。按公式寫 post，你批咗先出，首月入門套餐 HK$3,000 起。",
+        "desc": "香港本地店 IG 代營運、IG 代管、Facebook 專頁管理同 Threads 營運。按公式寫 post，你批咗先出，首月入門套餐 HK$3,500 起。",
         "eyebrow": "社交媒體代營運",
         "h1": "IG 代營運、Facebook 專頁管理、Threads 營運",
         "lede": "唔想請全職小編？JVM 做你嘅社交媒體代理：IG、Facebook、Threads 一齊打理，內容按痛點公式寫，每篇你批咗先出。",
@@ -80,7 +81,7 @@ PAGES = [
             ]),
         ],
         "faq": [
-            ("IG 代營運幾錢？", "JVM 首月入門套餐 HK$3,000 起，包 IG 診斷、內容系統同首月圖文。第二個月開始按你需要報價，廣告費另計。"),
+            ("IG 代營運幾錢？", "JVM 首月入門套餐 HK$3,500 起，包 IG 診斷、內容系統同首月圖文。第二個月開始按你需要報價，廣告費另計。"),
             ("IG 冇人睇、觸及率低點算？", "多數係頭 3 秒冇痛點、冇嘢值得儲、冇留言 CTA。我哋免費幫你睇一次，話你知卡喺邊一步。"),
             ("你哋係咪會用我個帳號自動出 post？", "每篇內容你批咗先會發，唔啱可以叫我哋改，冇你同意唔會出。"),
         ],
@@ -107,7 +108,7 @@ PAGES = [
         ],
         "faq": [
             ("內容行銷同賣廣告有咩分別？", "廣告停咗錢就冇曝光；內容行銷出咗嘅內容會一直幫你帶客，做得耐成本會越嚟越低。兩樣可以一齊用：用廣告推最好嘅內容。"),
-            ("本地店做內容行銷要幾多錢？", "JVM 首月入門套餐 HK$3,000 起，包內容策略同首月內容。之後按你要幾多真人實拍或 AI 內容報價，廣告費另計。"),
+            ("本地店做內容行銷要幾多錢？", "JVM 首月入門套餐 HK$3,500 起，包內容策略同首月內容。之後按你要幾多真人實拍或 AI 內容報價，廣告費另計。"),
             ("內容行銷幾耐見效？", "一般持續出 2 至 3 個月開始見到查詢增加。我哋每月睇數據，留低有效嘅題目，唔 work 嘅就換。"),
         ],
         "related": ["video/", "ai-content/"],
@@ -348,6 +349,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--paper)}
 .list b{display:block;font-weight:900;font-size:1.1rem}
 .list span{display:block;color:var(--mute-paper);font-size:.95rem;margin-top:6px}
 @media (max-width:760px){.cards{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips a{font-family:var(--fm);font-size:.78rem;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.chips a:hover{border-color:var(--hi);color:var(--hi)}
+.series+.series{border-top:1px solid var(--paper-2)}
+.series .tag{font-family:var(--fm);font-size:.72rem;letter-spacing:.08em;background:var(--ink);color:var(--hi);padding:3px 8px}
+.series h2{font-weight:900;font-size:clamp(1.5rem,4vw,2.2rem);margin:12px 0 6px}
+.series p{margin:0;color:var(--mute-paper)}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:28px}
+.reels figure{margin:0;min-width:0}
+.reels video,.reels .ig img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--ink);border-radius:14px}
+.reels .ig{position:relative;display:block}
+.reels .ig span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;background:var(--hi);color:var(--ink);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px}
+.reels figcaption{font-weight:700;font-size:.95rem;margin-top:8px}
+@media (max-width:520px){.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 """
 
 
@@ -356,7 +371,7 @@ def esc(s):
 
 
 def footer_links(prefix):
-    items = [("", "首頁")] + NAV + INDUSTRIES + [("blog/", "文章")]
+    items = [("", "首頁")] + NAV + INDUSTRIES + [("work/", "作品"), ("blog/", "文章")]
     return "".join(f'<a href="{prefix}{href}">{esc(label)}</a>' for href, label in items)
 
 
@@ -481,7 +496,7 @@ def render_article(a):
 </div></header>
 <section class="paper"><div class="wrap post">
 {body}<h2>JVM 可以點幫你</h2>
-<div class="rel">{rel}<a href="{prefix}#pricing">收費：首月 HK$3,000 起</a></div>
+<div class="rel">{rel}<a href="{prefix}#pricing">收費：首月 HK$3,500 起</a></div>
 </div></section>
 <section><div class="wrap faq">
 <h2>常見問題</h2>
@@ -620,7 +635,7 @@ def render(p):
 </div></header>
 <section class="paper"><div class="wrap">
 {blocks}<h2>相關服務</h2>
-<div class="rel">{rel}<a href="{prefix}#pricing">收費：首月 HK$3,000 起</a></div>
+<div class="rel">{rel}<a href="{prefix}#pricing">收費：首月 HK$3,500 起</a></div>
 </div></section>
 <section><div class="wrap faq">
 <h2>常見問題</h2>
@@ -639,6 +654,68 @@ def render(p):
 """
 
 
+def iso_dur(sec):
+    m, s = divmod(int(round(sec)), 60)
+    return f"PT{m}M{s}S" if m else f"PT{s}S"
+
+
+def render_work():
+    prefix = "../"
+    url = BASE + "work/"
+    title = "作品｜AI 短劇・品牌宣傳片・真人實拍短片｜Just Vibing Media"
+    desc = "JVM 幫香港本地品牌做過嘅短片：廣東話 AI 短劇、分店宣傳片同真人實拍紀錄片。"
+    videos = []
+    for g in WORKS:
+        for vid, name in g["items"]:
+            if vid.startswith("ig:"):
+                continue
+            sec, date = META[vid]
+            videos.append({
+                "@type": "VideoObject",
+                "name": f"{g['client']}｜{name}",
+                "description": g["blurb"],
+                "thumbnailUrl": f"{url}v/{vid}.jpg",
+                "contentUrl": f"{url}v/{vid}.mp4",
+                "uploadDate": date,
+                "duration": iso_dur(sec),
+                "inLanguage": "yue",
+            })
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "name": title, "url": url, "inLanguage": "zh-HK", "publisher": ORG,
+             "hasPart": videos},
+            crumbs_ld([("首頁", BASE), ("作品", url)]),
+        ],
+    }
+    chips = "".join(f'<a href="#{g["id"]}">{esc(g["client"])}</a>' for g in WORKS)
+    sections = ""
+    for g in WORKS:
+        cards = "".join(
+            (f'<figure><a class="ig" href="https://www.instagram.com/reel/{vid[3:]}/" target="_blank" rel="noopener">'
+             f'<img src="v/{IG_POSTERS[vid[3:]]}" alt="{esc(name)}" loading="lazy"><span>▶ 喺 IG 睇</span></a>'
+             if vid.startswith("ig:") else
+             f'<figure><video controls playsinline preload="none" poster="v/{vid}.jpg">'
+             f'<source src="v/{vid}.mp4" type="video/mp4"></video>')
+            + f'<figcaption>{esc(name)}</figcaption></figure>'
+            for vid, name in g["items"]
+        )
+        sections += f"""<section class="paper series" id="{g['id']}"><div class="wrap">
+<span class="tag">{esc(g['tag'])}</span>
+<h2>{esc(g['client'])}</h2>
+<p>{esc(g['blurb'])}</p>
+<div class="reels">{cards}</div>
+</div></section>
+"""
+    return head(title, desc, url, prefix, ld) + f"""<header class="top"><div class="wrap">
+<p class="crumbs"><a href="{prefix}">首頁</a> / 作品</p>
+<p class="eyebrow">作品</p>
+<h1>我哋做過嘅片</h1>
+<div class="chips">{chips}</div>
+</div></header>
+""" + sections + tail(prefix)
+
+
 def main():
     os.makedirs("assets", exist_ok=True)
     with open("assets/site.css", "w") as f:
@@ -654,7 +731,10 @@ def main():
         os.makedirs(a["slug"], exist_ok=True)
         with open(os.path.join(a["slug"], "index.html"), "w") as f:
             f.write(render_article(a))
-    urls = [BASE] + [BASE + p["slug"] for p in PAGES] + [BASE + "blog/"] + [BASE + a["slug"] for a in ARTICLES]
+    os.makedirs("work", exist_ok=True)
+    with open("work/index.html", "w") as f:
+        f.write(render_work())
+    urls = [BASE] + [BASE + p["slug"] for p in PAGES] + [BASE + "work/", BASE + "blog/"] + [BASE + a["slug"] for a in ARTICLES]
     body = "".join(f"  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls)
     with open("sitemap.xml", "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
