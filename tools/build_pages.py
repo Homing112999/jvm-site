@@ -11,7 +11,7 @@ from articles import ARTICLES
 from works import IG_POSTERS, META, WORKS
 
 BASE = "https://justvibingmedia.com/"
-LASTMOD = "2026-12-09"
+LASTMOD = "2026-12-14"
 WA = "https://wa.me/85259932444?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%20JVM%20%E6%9C%8D%E5%8B%99"
 EMAIL = "justvibingmedia8@gmail.com"
 
@@ -220,6 +220,7 @@ PAGES = [
             ("本地店需唔需要做 AI SEO？", "如果你嘅客會上網問「邊間好」，就值得做。基礎工作同 Google 地圖、網站 SEO 重疊，一齊做最慳力。"),
         ],
         "related": ["google-maps/", "social-media/"],
+        "reads": [("blog/ai-seo-price/", "AI SEO 收費點計？")],
     },
     {
         "slug": "meta-ads/",
@@ -652,6 +653,7 @@ def render(p):
     )
     names = dict(NAV + EXTRA + INDUSTRIES)
     rel = "".join(f'<a href="{prefix}{r}">{esc(names[r])}</a>' for r in p["related"])
+    rel += "".join(f'<a href="{prefix}{r}">{esc(n)}</a>' for r, n in p.get("reads", []))
     return f"""<!doctype html>
 <html lang="zh-HK">
 <head>
