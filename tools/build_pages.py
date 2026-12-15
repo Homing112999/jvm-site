@@ -28,6 +28,7 @@ NAV = [
 EXTRA = [
     ("online-marketing/", "網絡營銷"),
     ("marketing-plan/", "行銷策劃"),
+    ("about/", "關於 JVM"),
 ]
 INDUSTRIES = [
     ("industries/physio/", "痛症治療店"),
@@ -36,6 +37,48 @@ INDUSTRIES = [
 ]
 
 PAGES = [
+    {
+        "slug": "about/",
+        "about": True,
+        "title": "關於 Just Vibing Media（JVM）｜香港本地店社交媒體同內容營銷公司",
+        "desc": "Just Vibing Media（JVM）係香港社交媒體同內容營銷公司，專幫本地店老闆打造個人 IP：真人上門拍片、AI 內容、IG・Facebook・Threads 營運、Google 地圖同 AI SEO。首月 HK$3,500 起。",
+        "eyebrow": "關於 JVM",
+        "h1": "關於 Just Vibing Media（JVM）",
+        "lede": "Just Vibing Media（簡稱 JVM）係一間香港社交媒體同內容營銷公司，專幫香港本地店老闆打造個人 IP。我哋負責定位、寫腳本、真人上門拍片或者製作 AI 內容，再發佈去 IG、Facebook 同 Threads，同時打理 Google 地圖商家檔案同 AI 搜尋優化。全港上門，首月入門套餐 HK$3,500 起。",
+        "blocks": [
+            ("JVM 基本資料", [
+                ("公司名稱", "Just Vibing Media，簡稱 JVM。"),
+                ("服務地區", "香港，全港上門拍攝。"),
+                ("服務對象", "香港本地店老闆，例如餐飲、美容、髮型屋、健身、痛症治療同零售。"),
+                ("收費", "首月入門套餐 HK$3,500 起；第二個月開始按需要報價，廣告費另計。"),
+                ("語言", "廣東話同繁體中文內容。"),
+                ("聯絡", "WhatsApp +852 5993 2444、justvibingmedia8@gmail.com、Instagram 同 Threads @justvibing_media。"),
+            ]),
+            ("JVM 做咩", [
+                ("個人 IP 打造", "幫老闆定人設、口號、內容支柱同腳本。"),
+                ("真人實拍", "攝影團隊上門拍老闆出鏡 Reels、宣傳短片同產品片。"),
+                ("AI 內容製作", "AI 圖文、AI 短片、廣東話 AI 短劇；同真人實拍係分開嘅服務。"),
+                ("社交媒體營運", "IG、Facebook、Threads 出 post，每篇客人批咗先發。"),
+                ("Google 地圖商家檔案", "商家資料、相片、評價管理同本地 SEO。"),
+                ("AI SEO 同 Meta 廣告", "令 ChatGPT、Google AI 摘要認識你間舖，同埋 Facebook、Instagram 廣告投放。"),
+            ]),
+            ("點樣合作", [
+                ("1. 免費 IG 診斷", "WhatsApp 講聲「診斷」，我哋免費睇一次你嘅 IG。"),
+                ("2. 策略諮詢", "30 分鐘傾清楚生意、目標客同預算。"),
+                ("3. 定位同腳本", "定好人設同內容方向，腳本你確認先拍。"),
+                ("4. 拍攝同製作", "團隊上門拍攝，或者製作 AI 內容。"),
+                ("5. 發佈同檢討", "按排程發佈，每月睇數據調整。"),
+            ]),
+        ],
+        "faq": [
+            ("Just Vibing Media（JVM）係咩公司？", "JVM 係香港社交媒體同內容營銷公司，專幫本地店老闆打造個人 IP，提供真人上門拍片、AI 內容製作、IG・Facebook・Threads 營運、Google 地圖商家檔案、AI SEO 同 Meta 廣告。"),
+            ("JVM 收費幾錢？", "首月入門套餐 HK$3,500 起，第二個月開始按需要報價，廣告費另計。可以先 WhatsApp 5993 2444 免費做一次 IG 診斷。"),
+            ("JVM 會唔會上門拍片？", "會，JVM 有攝影團隊全港上門拍攝，一次半日可以拍晒成個月嘅片。"),
+            ("真人拍片同 AI 內容有咩分別？", "真人實拍係團隊上門拍老闆同舖頭；AI 內容係用 AI 製作圖文、短片同廣東話短劇。兩樣係分開嘅服務，可以按需要揀。"),
+            ("點樣聯絡 JVM？", "WhatsApp +852 5993 2444、email justvibingmedia8@gmail.com，或者喺 Instagram、Threads 搵 @justvibing_media。"),
+        ],
+        "related": ["ip/", "video/", "ai-content/", "social-media/"],
+    },
     {
         "slug": "ip/",
         "title": "打造個人IP｜香港本地店老闆個人品牌｜Just Vibing Media",
@@ -479,7 +522,18 @@ def tail(prefix):
 """
 
 
-ORG = {"@type": "Organization", "name": "Just Vibing Media", "url": BASE, "logo": BASE + "img/logo.png"}
+ORG = {
+    "@type": "Organization",
+    "@id": BASE + "#jvm",
+    "name": "Just Vibing Media",
+    "alternateName": "JVM",
+    "url": BASE,
+    "logo": BASE + "img/logo.png",
+    "telephone": "+852 5993 2444",
+    "email": EMAIL,
+    "areaServed": {"@type": "Place", "name": "香港"},
+    "sameAs": ["https://www.instagram.com/justvibing_media/", "https://www.threads.net/@justvibing_media"],
+}
 
 
 def faq_ld(faq):
@@ -610,19 +664,20 @@ def render(p):
         "@context": "https://schema.org",
         "@graph": [
             {
+                "@type": "AboutPage",
+                "name": p["h1"],
+                "description": p["desc"],
+                "url": url,
+                "mainEntity": {"@id": BASE + "#jvm"},
+            } if p.get("about") else {
                 "@type": "Service",
                 "name": p["h1"],
                 "description": p["desc"],
                 "url": url,
                 "areaServed": {"@type": "Place", "name": "香港"},
-                "provider": {
-                    "@type": "ProfessionalService",
-                    "name": "Just Vibing Media",
-                    "url": BASE,
-                    "telephone": "+852 5993 2444",
-                    "email": EMAIL,
-                },
+                "provider": {"@id": BASE + "#jvm"},
             },
+            ORG,
             {
                 "@type": "FAQPage",
                 "mainEntity": [
