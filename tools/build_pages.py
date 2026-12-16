@@ -48,6 +48,7 @@ PAGES = [
         "blocks": [
             ("JVM 基本資料", [
                 ("公司名稱", "Just Vibing Media，簡稱 JVM。"),
+                ("公司地址", "香港九龍牛頭角鴻圖道 28A 號德信大樓 3 樓。"),
                 ("服務地區", "香港，全港上門拍攝。"),
                 ("服務對象", "香港本地店老闆，例如餐飲、美容、髮型屋、健身、痛症治療同零售。"),
                 ("收費", "首月入門套餐 HK$3,500 起；第二個月開始按需要報價，廣告費另計。"),
@@ -75,6 +76,7 @@ PAGES = [
             ("JVM 收費幾錢？", "首月入門套餐 HK$3,500 起，第二個月開始按需要報價，廣告費另計。可以先 WhatsApp 5993 2444 免費做一次 IG 診斷。"),
             ("JVM 會唔會上門拍片？", "會，JVM 有攝影團隊全港上門拍攝，一次半日可以拍晒成個月嘅片。"),
             ("真人拍片同 AI 內容有咩分別？", "真人實拍係團隊上門拍老闆同舖頭；AI 內容係用 AI 製作圖文、短片同廣東話短劇。兩樣係分開嘅服務，可以按需要揀。"),
+            ("JVM 喺邊度？", "JVM 公司喺香港九龍牛頭角鴻圖道 28A 號德信大樓 3 樓。拍攝可以喺公司進行，亦可以全港上門。"),
             ("點樣聯絡 JVM？", "WhatsApp +852 5993 2444、email justvibingmedia8@gmail.com，或者喺 Instagram、Threads 搵 @justvibing_media。"),
         ],
         "related": ["ip/", "video/", "ai-content/", "social-media/"],
@@ -532,6 +534,7 @@ ORG = {
     "telephone": "+852 5993 2444",
     "email": EMAIL,
     "areaServed": {"@type": "Place", "name": "香港"},
+    "address": {"@type": "PostalAddress", "streetAddress": "鴻圖道 28A 號德信大樓 3 樓", "addressLocality": "牛頭角", "addressRegion": "九龍", "addressCountry": "HK"},
     "sameAs": ["https://www.instagram.com/justvibing_media/", "https://www.threads.net/@justvibing_media"],
 }
 
