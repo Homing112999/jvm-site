@@ -34,25 +34,14 @@ WORKS = [
             ("tlb-promo", "港味打邊爐宣傳片"),
         ],
     },
-    {
-        "id": "fion",
-        "client": "Fion 髮型師",
-        "tag": "真人實拍",
-        "blurb": "髮型師個人 IP：男士改造系列同女士銀灰變身。",
-        "items": [
-            ("ig:DWl3ByNilxt", "男士改造系列"),
-            ("fion-silver", "銀灰變身"),
-        ],
-    },
 ]
 
 # Instagram shortcode -> poster file in work/v/
-IG_POSTERS = {"DWl3ByNilxt": "fion-men.jpg"}
+IG_POSTERS = {}
 
 # id -> (seconds, upload date); written by the encode step
 META = {
     "sxb-ep03": (29.8, '2026-12-01'),
-    "fion-silver": (11.4, '2026-11-13'),
     "sxb-ifonly-01": (32.7, '2026-12-01'),
     "sxb-tribute-01": (33.6, '2026-12-01'),
     "tlb-promo": (66.8, '2026-12-09'),

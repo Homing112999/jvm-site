@@ -9,6 +9,11 @@ a{color:inherit}a:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
 .logo{font-family:var(--fl);font-size:1.3rem;text-decoration:none}
 .btn{display:inline-flex;background:var(--hi);color:var(--ink);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px}
 .nav .btn{padding:8px 16px;font-size:.88rem}
+.logo small{font-family:var(--fm);font-size:.68rem;color:var(--mute-ink);letter-spacing:.1em;margin-left:8px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem}
+.nav ul li{flex-shrink:0}
+.nav ul a{text-decoration:none;color:var(--mute-ink)} .nav ul a:hover,.nav ul a[aria-current]{color:var(--paper)}
+@media (max-width:760px){.nav .wrap{flex-wrap:wrap;row-gap:6px;padding-block:10px 0}.nav ul{order:3;width:100%;overflow-x:auto;gap:18px;padding-bottom:10px;white-space:nowrap;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}}
 .crumbs{font-family:var(--fm);font-size:.75rem;color:var(--mute-ink);padding-top:28px}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--paper)}
 header.top{padding-block:28px 56px}

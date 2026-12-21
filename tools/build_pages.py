@@ -401,6 +401,12 @@ PAGES = [
     },
 ]
 
+NAV_ITEMS = [('#ip', '打造 IP'), ('#services', '服務'), ('#content', '內容製作'), ('#method', '方法'), ('work/', '作品'), ('#pricing', '收費'), ('#faq', '問題')]
+def nav_html(prefix, current=None):
+    lis = "".join('<li><a href="%s%s"%s>%s</a></li>' % (prefix, h, ' aria-current="page"' if h == current else "", t) for h, t in NAV_ITEMS)
+    return ('<nav class="nav" aria-label="主選單"><div class="wrap"><a class="logo" href="%s">JVM <small>JUST VIBING MEDIA</small></a>'
+            '<ul>%s</ul><a class="btn" href="https://ig.me/m/justvibing_media" target="_blank" rel="noopener">免費 IG 診斷</a></div></nav>') % (prefix, lis)
+
 CSS = """
 :root{--ink:#0d0d0c;--ink-2:#1b1b19;--paper:#f3f1ea;--paper-2:#e4e1d6;--hi:#e6ff00;--mute-ink:#a9a79e;--mute-paper:#5c5a52;--line:#33332f;
 --f:"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif;--fl:"Archivo Black","Arial Black",sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
@@ -413,6 +419,11 @@ a{color:inherit}a:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
 .logo{font-family:var(--fl);font-size:1.3rem;text-decoration:none}
 .btn{display:inline-flex;background:var(--hi);color:var(--ink);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px}
 .nav .btn{padding:8px 16px;font-size:.88rem}
+.logo small{font-family:var(--fm);font-size:.68rem;color:var(--mute-ink);letter-spacing:.1em;margin-left:8px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem}
+.nav ul li{flex-shrink:0}
+.nav ul a{text-decoration:none;color:var(--mute-ink)} .nav ul a:hover,.nav ul a[aria-current]{color:var(--paper)}
+@media (max-width:760px){.nav .wrap{flex-wrap:wrap;row-gap:6px;padding-block:10px 0}.nav ul{order:3;width:100%;overflow-x:auto;gap:18px;padding-bottom:10px;white-space:nowrap;scrollbar-width:none}.nav ul::-webkit-scrollbar{display:none}}
 .crumbs{font-family:var(--fm);font-size:.75rem;color:var(--mute-ink);padding-top:28px}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--paper)}
 header.top{padding-block:28px 56px}
@@ -461,7 +472,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--paper)}
 .reels figure{margin:0;min-width:0}
 .reels video,.reels .ig img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--ink);border-radius:14px}
 .reels .ig{position:relative;display:block}
-.reels .ig span{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;background:var(--hi);color:var(--ink);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px}
+.reels .ig::before{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 40%)}
+.reels .ig .play{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);transition:transform .2s,background .2s}
+.reels .ig .play::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.reels .ig:hover .play{background:rgba(0,0,0,.65);transform:translate(-50%,-50%) scale(1.06)}
+.reels .ig .via{position:absolute;right:10px;bottom:10px;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.02em;opacity:.9}
 .reels figcaption{font-weight:700;font-size:.95rem;margin-top:8px}
 @media (max-width:520px){.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 """
@@ -499,13 +514,13 @@ def head(title, desc, url, prefix, ld, og_type="website"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700;900&family=Archivo+Black&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=3">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
 </head>
 <body>
-<nav class="nav" aria-label="主選單"><div class="wrap"><a class="logo" href="{prefix}">JVM</a><a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp 查詢</a></div></nav>
+{nav_html(prefix)}
 <main>
 """
 
@@ -732,13 +747,13 @@ def render(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700;900&family=Archivo+Black&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}assets/site.css?v=3">
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
 </head>
 <body>
-<nav class="nav" aria-label="主選單"><div class="wrap"><a class="logo" href="{prefix}">JVM</a><a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp 查詢</a></div></nav>
+{nav_html(prefix)}
 <main>
 <header class="top"><div class="wrap">
 <p class="crumbs">{crumb_html}</p>
